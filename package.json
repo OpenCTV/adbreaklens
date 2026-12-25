@@ -1,0 +1,35 @@
+{
+  "name": "adbreaklens",
+  "version": "0.1.1",
+  "description": "Checks the ad breaks in an MPEG-DASH stream: timing, gaps, tracks, encryption and SCTE-35 cues at every Period boundary.",
+  "type": "module",
+  "bin": {
+    "adbreaklens": "bin/adbreaklens.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "CHECKS.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "page": "node scripts/build-page.js",
+    "streams": "node scripts/make-streams.js"
+  },
+  "license": "Apache-2.0",
+  "author": "Prashant Chaudhary, OpenCTV",
+  "homepage": "https://openctv.org/adbreaklens/",
+  "repository": "github:OpenCTV/adbreaklens",
+  "bugs": "https://github.com/OpenCTV/adbreaklens/issues",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

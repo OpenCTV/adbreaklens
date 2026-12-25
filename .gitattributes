@@ -1,0 +1,4 @@
+# The page is built from these files, so their line ends must be the same on Windows.
+* text=auto eol=lf
+*.mp4 binary
+*.m4s binary

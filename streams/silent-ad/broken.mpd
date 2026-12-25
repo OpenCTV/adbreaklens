@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" profiles="urn:mpeg:dash:profile:isoff-live:2011" type="static" mediaPresentationDuration="PT24S" minBufferTime="PT2S">
+  <Period id="content-1" start="PT0S" duration="PT10S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="12800" presentationTimeOffset="0" startNumber="1" initialization="../media/content/$RepresentationID$-init.mp4" media="../media/content/$RepresentationID$-$Number$.m4s">
+        <SegmentTimeline>
+          <S t="0" d="25600"/>
+          <S t="25600" d="25600"/>
+          <S t="51200" d="25600"/>
+          <S t="76800" d="25600"/>
+          <S t="102400" d="25600"/>
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="0" codecs="avc1.4d401e" bandwidth="42452" width="640" height="360" frameRate="25"/>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" lang="en" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="48000" presentationTimeOffset="0" startNumber="1" initialization="../media/content/$RepresentationID$-init.mp4" media="../media/content/$RepresentationID$-$Number$.m4s">
+        <SegmentTimeline>
+          <S t="0" d="95232"/>
+          <S t="95232" d="96256"/>
+          <S t="191488" d="96256"/>
+          <S t="287744" d="96256"/>
+          <S t="384000" d="96256"/>
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="1" codecs="mp4a.40.2" bandwidth="64000" audioSamplingRate="48000"/>
+    </AdaptationSet>
+  </Period>
+  <Period id="ad-1" start="PT10S" duration="PT4S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="12800" presentationTimeOffset="0" startNumber="1" initialization="../media/ad/$RepresentationID$-init.mp4" media="../media/ad/$RepresentationID$-$Number$.m4s">
+        <SegmentTimeline>
+          <S t="0" d="25600"/>
+          <S t="25600" d="25600"/>
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="0" codecs="avc1.4d401e" bandwidth="40116" width="640" height="360" frameRate="25"/>
+    </AdaptationSet>
+  </Period>
+  <Period id="content-2" start="PT14S" duration="PT10S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="12800" presentationTimeOffset="128000" startNumber="6" initialization="../media/content/$RepresentationID$-init.mp4" media="../media/content/$RepresentationID$-$Number$.m4s">
+        <SegmentTimeline>
+          <S t="128000" d="25600"/>
+          <S t="153600" d="25600"/>
+          <S t="179200" d="25600"/>
+          <S t="204800" d="25600"/>
+          <S t="230400" d="25600"/>
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="0" codecs="avc1.4d401e" bandwidth="42452" width="640" height="360" frameRate="25"/>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" lang="en" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="48000" presentationTimeOffset="480000" startNumber="6" initialization="../media/content/$RepresentationID$-init.mp4" media="../media/content/$RepresentationID$-$Number$.m4s">
+        <SegmentTimeline>
+          <S t="480256" d="96256"/>
+          <S t="576512" d="96256"/>
+          <S t="672768" d="95232"/>
+          <S t="768000" d="96256"/>
+          <S t="864256" d="95744"/>
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="1" codecs="mp4a.40.2" bandwidth="64000" audioSamplingRate="48000"/>
+    </AdaptationSet>
+  </Period>
+</MPD>

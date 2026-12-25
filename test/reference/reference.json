@@ -1,0 +1,4199 @@
+{
+ "manifests": [
+  {
+   "name": "DE001/fail/empty_scheme.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream timescale=\"90000\">\n      <Event id=\"1\" presentationTime=\"0\"></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE001"
+   ]
+  },
+  {
+   "name": "DE001/fail/no_scheme.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream timescale=\"90000\">\n      <Event id=\"1\" presentationTime=\"0\" duration=\"90000\"></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE001"
+   ]
+  },
+  {
+   "name": "DE001/pass/scheme.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:example:events\" timescale=\"90000\">\n      <Event id=\"1\" presentationTime=\"0\" duration=\"90000\"></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE002/fail/out_of_order.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:example:events\" timescale=\"90000\">\n      <Event id=\"1\" presentationTime=\"180000\"></Event>\n      <Event id=\"2\" presentationTime=\"90000\"></Event>\n      <Event id=\"3\" presentationTime=\"0\"></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE002"
+   ]
+  },
+  {
+   "name": "DE002/pass/in_order.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:example:events\" timescale=\"90000\">\n      <Event id=\"1\" presentationTime=\"0\"></Event>\n      <Event id=\"2\" presentationTime=\"90000\"></Event>\n      <Event id=\"3\" presentationTime=\"90000\"></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE003/fail/foreign_payload.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2013:xml\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Other/></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE003"
+   ]
+  },
+  {
+   "name": "DE003/fail/wrong_namespace.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2013:xml\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"urn:example:not-scte\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE003"
+   ]
+  },
+  {
+   "name": "DE003/pass/signal_binary.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2013:xml\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE003/pass/signal_xml.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2013:xml\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><SpliceInfoSection protocolVersion=\"0\" ptsAdjustment=\"0\" tier=\"4095\"><SpliceInsert spliceEventId=\"7\" spliceEventCancelIndicator=\"false\" outOfNetworkIndicator=\"true\" spliceImmediateFlag=\"true\" uniqueProgramId=\"1\" availNum=\"0\" availsExpected=\"0\"><BreakDuration autoReturn=\"true\" duration=\"2700000\"/></SpliceInsert></SpliceInfoSection></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE004/fail/empty.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE004"
+   ]
+  },
+  {
+   "name": "DE004/fail/spliceinfosection.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><SpliceInfoSection protocolVersion=\"0\" ptsAdjustment=\"0\" tier=\"4095\"><SpliceInsert spliceEventId=\"7\" spliceEventCancelIndicator=\"false\" outOfNetworkIndicator=\"true\" spliceImmediateFlag=\"true\" uniqueProgramId=\"1\" availNum=\"0\" availsExpected=\"0\"><BreakDuration autoReturn=\"true\" duration=\"2700000\"/></SpliceInsert></SpliceInfoSection></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE004"
+   ]
+  },
+  {
+   "name": "DE004/pass/binary.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE005/fail/inband.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <InbandEventStream schemeIdUri=\"urn:scte:scte35:2013:xml+bin\" value=\"1\"/>\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE005"
+   ]
+  },
+  {
+   "name": "DE005/fail/scheme_2013_xml_bin.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2013:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE005"
+   ]
+  },
+  {
+   "name": "DE005/pass/defined_scheme.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE006/fail/duplicate_value.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\" value=\"257\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\" value=\"257\">\n      <Event id=\"8\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE006"
+   ]
+  },
+  {
+   "name": "DE006/fail/no_value.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"8\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE006"
+   ]
+  },
+  {
+   "name": "DE006/pass/distinct_values.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\" value=\"257\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\" value=\"258\">\n      <Event id=\"8\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE006/pass/single_stream.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE007/fail/two_binaries.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE007"
+   ]
+  },
+  {
+   "name": "DE007/fail/two_signals.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE007"
+   ]
+  },
+  {
+   "name": "DE007/pass/one_section.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE008/fail/wrong_duration.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\" duration=\"900000\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE008"
+   ]
+  },
+  {
+   "name": "DE008/pass/matching.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\" duration=\"2700000\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE008/pass/no_duration.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DE009/fail/messagedata.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\" messageData=\"abc\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DE009"
+   ]
+  },
+  {
+   "name": "DE009/pass/no_messagedata.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP001/fail/resume_with_duration.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"main-1\" start=\"PT0S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"ad-1\" start=\"PT30S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"ad-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"main-2\" start=\"PT60S\" duration=\"PT30S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP001"
+   ]
+  },
+  {
+   "name": "DP001/fail/resume_without_start.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"main-1\" start=\"PT0S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"ad-1\" start=\"PT30S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"ad-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"main-2\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP001"
+   ]
+  },
+  {
+   "name": "DP001/pass/no_ad.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"main-1\" start=\"PT0S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"main-2\" start=\"PT30S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SupplementalProperty schemeIdUri=\"urn:mpeg:dash:period-continuity:2015\" value=\"main-1\"/>\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP001/pass/resume.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"main-1\" start=\"PT0S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"ad-1\" start=\"PT30S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"ad-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"main-2\" start=\"PT60S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP002/fail/duplicate.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"1\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP002"
+   ]
+  },
+  {
+   "name": "DP002/pass/unique.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP003/fail/gap.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\" duration=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT35S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP003"
+   ]
+  },
+  {
+   "name": "DP003/fail/overlap.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\" duration=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT25S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP003"
+   ]
+  },
+  {
+   "name": "DP003/pass/ad_cut_short_by_event.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\" duration=\"PT30S\">\n    <EventStream schemeIdUri=\"urn:example:events\" timescale=\"90000\">\n      <Event id=\"1\" presentationTime=\"0\" duration=\"2250000\"></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT25S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP003/pass/chained.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\" duration=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP004/fail/not_signalled.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP004"
+   ]
+  },
+  {
+   "name": "DP004/pass/different_assets.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"ad-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP004/pass/signalled.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AssetIdentifier schemeIdUri=\"urn:org:dashif:asset-id:2013\" value=\"main-asset\"/>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SupplementalProperty schemeIdUri=\"urn:mpeg:dash:period-continuity:2015\" value=\"1\"/>\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP005/fail/availability_start_moved",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n",
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:10Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP005"
+   ]
+  },
+  {
+   "name": "DP005/fail/start_moved",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n",
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT31S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP005"
+   ]
+  },
+  {
+   "name": "DP005/pass/stable",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n",
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP006/fail/id_renamed",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n",
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"ad-9\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP006"
+   ]
+  },
+  {
+   "name": "DP006/pass/ad_period_removed",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n",
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP006/pass/stable",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n",
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n  <Period id=\"2\" start=\"PT30S\">\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "DP007/fail/sgai.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:mpeg:dash:event:alternativeMPD:replace:2025\" timescale=\"90000\">\n      <Event id=\"1\" presentationTime=\"0\" duration=\"90000\"></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "DP007"
+   ]
+  },
+  {
+   "name": "DP007/pass/no_sgai.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\"\n     minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:example:events\" timescale=\"90000\">\n      <Event id=\"1\" presentationTime=\"0\"></Event>\n    </EventStream>\n    <AdaptationSet id=\"1\" contentType=\"video\" mimeType=\"video/mp4\">\n      <SegmentTemplate timescale=\"90000\" duration=\"180000\" media=\"v-$Number$.m4s\" initialization=\"v-init.mp4\"/>\n      <Representation id=\"v1\" bandwidth=\"2000000\" codecs=\"avc1.64001f\"/>\n    </AdaptationSet>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "SC008/fail/dash_table_id.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\" minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\" duration=\"2700000\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>+zAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAALOh/lg==</Binary></Signal></Event>\n    </EventStream>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "SC008"
+   ]
+  },
+  {
+   "name": "SC008/pass/dash_table_id.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\" minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\" duration=\"2700000\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  },
+  {
+   "name": "SC013/fail/dash_bad_crc.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\" minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\" duration=\"2700000\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAAEjRWeA==</Binary></Signal></Event>\n    </EventStream>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": [
+    "SC013"
+   ]
+  },
+  {
+   "name": "SC013/pass/dash_good_crc.mpd",
+   "texts": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"dynamic\" availabilityStartTime=\"2026-10-01T00:00:00Z\" minimumUpdatePeriod=\"PT2S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-live:2011\">\n  <Period id=\"1\" start=\"PT0S\">\n    <EventStream schemeIdUri=\"urn:scte:scte35:2014:xml+bin\" timescale=\"90000\">\n      <Event id=\"7\" presentationTime=\"0\" duration=\"2700000\"><Signal xmlns=\"http://www.scte.org/schemas/35\"><Binary>/DAlAAAAAAAA///wFAUAAAAHf+/+AA27oP4AKTLgAAAAAAAA29qkJA==</Binary></Signal></Event>\n    </EventStream>\n  </Period>\n</MPD>\n"
+   ],
+   "rules": []
+  }
+ ],
+ "cues": [
+  {
+   "name": "SC008/fail/table_id_fd.m3u8#0",
+   "base64": "/TAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAASLI/SA==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "SC008/pass/valid_section.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAb2LMrg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "SC009/fail/trailing_byte.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAb2LMrgA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "SC009/pass/valid_section.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAb2LMrg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "SC010/fail/command_length_short.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wEgUAAAABf+/+AA27oP4AUmXAAAAAAAAAnEKctQ==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "SC010/pass/valid_section.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAb2LMrg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "SC011/fail/reserved_command_type.m3u8#0",
+   "base64": "/DARAAAAAAAA///wAAEAAHfFfzE=",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "SC011/pass/valid_section.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAb2LMrg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "SC012/fail/loop_length_wrong.m3u8#0",
+   "base64": "/DA5AAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAARAAhDVUVJAAAAAQAIQ1VFSQAAAALlvd9x",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "SC012/pass/valid_section.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAb2LMrg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "SC013/fail/bad_crc.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAEjRWeA==",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "SC013/pass/valid_section.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAb2LMrg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "SC014/fail/reserved_type_id.m3u8#0",
+   "base64": "/DAnAAAAAAAA///wBQb+AA27oAARAg9DVUVJAAAAB3+/AAADAADVSlmS",
+   "rules": [
+    "SC014"
+   ],
+   "problems": []
+  },
+  {
+   "name": "SC014/pass/defined_type.m3u8#0",
+   "base64": "/DAsAAAAAAAA///wBQb+AA27oAAWAhRDVUVJAAAAB3//AAApMuAAADQAAEwxKaY=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "SC014/pass/valid_section.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAb2LMrg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "SC015/fail/duration_on_return.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf2/+AA27oP4AUmXAAAAAAAAArbGpTw==",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "SC015/pass/valid_section.m3u8#0",
+   "base64": "/DAlAAAAAAAA///wFAUAAAABf+/+AA27oP4AUmXAAAAAAAAAb2LMrg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/legacy/0",
+   "base64": "/DAiAAAAAAAA//////9DVUVJYWJjAAoACENVRUkAAAAAmrACug==",
+   "rules": [],
+   "problems": [
+    "undecodable"
+   ]
+  },
+  {
+   "name": "schedule/trailing/1",
+   "base64": "/DAyAAAAAAAA///wDwQBAAAAAX/fU3JOAAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJSj0LIwA",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "insert/None/2",
+   "base64": "/DAgAAAAAAAA///wDwUAAAACf0/+AA27oAAAAAAAAHnRlXg=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None+cut/3",
+   "base64": "/DAsAAAAAAAA///wDwQBAAAAA3/fU3I=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/table/4",
+   "base64": "/TAlAAAAAAAA///wFAUAAAAEf+/+AA27oP4AAAAAAAAAAAAAmnn4HQ==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/table/5",
+   "base64": "/TAoAAAAAAAA///wDwUAAAAFf8/+AA27oAAAAAAACFUGQUJDRHh5XmcNKg==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "private/section/6",
+   "base64": "/DARAAAAAAAA///wB/9DVUVJYWJjAAhVBkFCQ0R4ee4IloU=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/crc/7",
+   "base64": "/DA9AAAAAAAA///wDwUAAAAHf0/+AA27oAAAAAAAHQIPQ1VFSQAAAAd/vwAACQAAAQpDVUVJMp8xMjMjAAAAAQ==",
+   "rules": [
+    "SC013",
+    "SC014"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "null/legacy/8",
+   "base64": "/DARAAAAAAAA/////wAAAEN3X98=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/None/9",
+   "base64": "/DAkAAAAAAAA///wAkAAAQARAg9DVUVJAAAACX+/AABVAABHBxlP",
+   "rules": [
+    "SC011",
+    "SC014"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "reserved/section/10",
+   "base64": "/DARAAAAAAAA///wAgIAAQAUAgZBQkNEeHkBCkNVRUkynzEyMyOHCJHD",
+   "rules": [
+    "SC009",
+    "SC011",
+    "SC013"
+   ],
+   "problems": [
+    "command_type",
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "signal/crc/11",
+   "base64": "/DA4AAAAAAAA///wBQb+AA27oAAiAQpDVUVJMp8xMjMjAhRDVUVJAAAAC3//AACS8TAAAFkAAAAAAAE=",
+   "rules": [
+    "SC013",
+    "SC014"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "reserved/trailing/12",
+   "base64": "/DAlAAAAAAAA///wAkAAAQASAxBDVUVJAABlU/EAAAAABQAlEQ+IrwA=",
+   "rules": [
+    "SC009",
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "section_length"
+   ]
+  },
+  {
+   "name": "null/loop/13",
+   "base64": "/DARAAAAAAAA///wAAAAAHYd07Y=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/14",
+   "base64": "/DA+AAAAAAAA///wDwQBAAAADn/fU3JOAAAAAAAAHgIUQ1VFSQAAAA5//wAAAAAAAAA5AABVBkFCQ0R4eYXGDBQ=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/15",
+   "base64": "/DAsAAAAAAAA///wDwQBAAAAD3/fU3JOAAAAAAAADAEKQ1VFSTKfMTIzI4et0kk=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/table/16",
+   "base64": "/TA2AAAAAAAA///wAgIAAQAjAg9DVUVJAAAAEH+/AAA0AAADEENVRUkAAGVT8QAAAAAFACXzzsKC",
+   "rules": [
+    "SC008",
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "insert/table/17",
+   "base64": "/TAlAAAAAAAA///wFAUAAAARf2/+AA27oP4AH5XwAAAAAAAA6NCXJw==",
+   "rules": [
+    "SC008",
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "private/command/18",
+   "base64": "/DAgAAAAAAAA///wBv9DVUVJYWJjAAhVBkFCQ0R4eV9IFfQ=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "signal/None/19",
+   "base64": "/DAoAAAAAAAA///wAQZ/ABYBCkNVRUkynzEyMyMACENVRUkAAAATE9uHVg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/trailing/20",
+   "base64": "/DAtAAAAAAAA///wFAUAAAAUf+/+AA27oP4ATkcQAAAAAAAIAgZBQkNEeHmJgld/AA==",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "reserved/loop+cut/21",
+   "base64": "/DAdAAAAAAA=",
+   "rules": [],
+   "problems": [
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/crc/22",
+   "base64": "/DA7AAAAAAAA///wFAUAAAAWf2/+AA27oP4AAAAAAAAAAAAWAhRDVUVJAAAAFn//AAAAAAAAAAoAAAAAAAE=",
+   "rules": [
+    "SC013",
+    "SC014",
+    "SC015"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "reserved/crc/23",
+   "base64": "/DATAAAAAAAA///wAgEAAQAAAAAAAQ==",
+   "rules": [
+    "SC011",
+    "SC013"
+   ],
+   "problems": [
+    "command_type",
+    "crc"
+   ]
+  },
+  {
+   "name": "schedule/table/24",
+   "base64": "/TAqAAAAAAAA///wDwQBAAAAGH/fU3JOAAAAAAAACgAIQ1VFSQAAABgY8QSr",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/trailing/25",
+   "base64": "/DBCAAAAAAAA///wDwQBAAAAGX/fU3JOAAAAAAAAIgEKQ1VFSTKfMTIzIwIUQ1VFSQAAABl//wAAAAAAAAADAACX/bVjAA==",
+   "rules": [
+    "SC009",
+    "SC014"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "signal/command/26",
+   "base64": "/DAWAAAAAAAA///wBgb+AA27oAAAGNVWaA==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "reserved/None/27",
+   "base64": "/DA1AAAAAAAA///wAgMAAQAiAQpDVUVJMp8xMjMjAhRDVUVJAAAAG3//AACS8TAAAAcAALOE1UE=",
+   "rules": [
+    "SC011",
+    "SC014"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "private/command/28",
+   "base64": "/DAYAAAAAAAA///wCP9DVUVJYWJjAAABg0Uu",
+   "rules": [],
+   "problems": [
+    "truncated"
+   ]
+  },
+  {
+   "name": "null/loop/29",
+   "base64": "/DARAAAAAAAA///wAAAAAXLczgE=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "schedule/table/30",
+   "base64": "/TAqAAAAAAAA///wDwQBAAAAHn/fU3JOAAAAAAAACgAIQ1VFSQAAAB4X3735",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/crc/31",
+   "base64": "/DBBAAAAAAAA///wFAUAAAAff2/+AA27oP4AAAAAAAAAAAAcAAhDVUVJAAAAHwMQQ1VFSQAAZVPxAAAAAAUAJQAAAAE=",
+   "rules": [
+    "SC013",
+    "SC015"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "reserved/legacy/32",
+   "base64": "/DAdAAAAAAAA/////wEAAQAKAAhDVUVJAAAAIPdHRGc=",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "undecodable"
+   ]
+  },
+  {
+   "name": "insert/None/33",
+   "base64": "/DAsAAAAAAAA///wDwUAAAAhf8/+AA27oAAAAAAADAEKQ1VFSTKfMTIzI0NaKxU=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/34",
+   "base64": "/DAoAAAAAAAA///wDwQBAAAAIn/fU3JOAAAAAAAACFUGQUJDRHh510Qd9Q==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/trailing/35",
+   "base64": "/DA6AAAAAAAA///wDwQBAAAAI3/fU3JOAAAAAAAAGlUGQUJDRHh5AxBDVUVJAABlU/EAAAAABQAl6HvULgA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "signal/trailing/36",
+   "base64": "/DAgAAAAAAAA///wBQb+AA27oAAKAAhDVUVJAAAAJGJQBqoA",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "insert/table/37",
+   "base64": "/TAyAAAAAAAA///wDwUAAAAlf8/+AA27oAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJZzY6yg=",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "signal/crc/38",
+   "base64": "/DAwAAAAAAAA///wAQZ/AB4BCkNVRUkynzEyMyMDEENVRUkAAGVT8QAAAAAFACUAAAAB",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "private/stuffing/39",
+   "base64": "/DAwAAAAAAAA///wB/9DVUVJYWJjABYACENVRUkAAAAnAQpDVUVJMp8xMjMj//+x2s27",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/None/40",
+   "base64": "/DAtAAAAAAAA///wFAUAAAAof+/+AA27oP4AAAAAAAAAAAAIAgZBQkNEeHlBa5VE",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/command/41",
+   "base64": "/DAgAAAAAAAA///wBv9DVUVJYWJjAAgCBkFCQ0R4ecrUHbw=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_body",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "signal/None/42",
+   "base64": "/DAeAAAAAAAA///wBQb+AA27oAAIAgZBQkNEeHmChRpy",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/table/43",
+   "base64": "/TAlAAAAAAAA///wFAUAAAArf+/+AA27oP4AAAAAAAAAAAAAu1cVzQ==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "private/loop/44",
+   "base64": "/DA2AAAAAAAA///wB/9DVUVJYWJjAB8DEENVRUkAAGVT8QAAAAAFACUBCkNVRUkynzEyMyPC35Uo",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "insert/section/45",
+   "base64": "/DARAAAAAAAA///wFAUAAAAtf+/+AA27oP4AAAAAAAAAAAASAxBDVUVJAABlU/EAAAAABQAlHJrsfA==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/loop/46",
+   "base64": "/DAgAAAAAAAA///wB/9DVUVJYWJjAAxVBkFCQ0R4eZASEuw=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "private/trailing/47",
+   "base64": "/DAiAAAAAAAA///wB/9DVUVJYWJjAAoACENVRUkAAAAvKDhVIgA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "reserved/stuffing/48",
+   "base64": "/DAVAAAAAAAA///wAgEAAQAA//9dcC0f",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "signal/stuffing/49",
+   "base64": "/DAcAAAAAAAA///wAQZ/AAhVBkFCQ0R4ef//co7nmA==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/trailing/50",
+   "base64": "/DAdAAAAAAAA///wAgEAAQAKAAhDVUVJAAAAMt+HSMYA",
+   "rules": [
+    "SC009",
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "section_length"
+   ]
+  },
+  {
+   "name": "signal/command/51",
+   "base64": "/DA0AAAAAAAA///wBAb+AA27oAAeAQpDVUVJMp8xMjMjAxBDVUVJAABlU/EAAAAABQAlLqmfsQ==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "insert/loop/52",
+   "base64": "/DA5AAAAAAAA///wDwUAAAA0f8/+AA27oAAAAAAAHQIGQUJDRHh5Ag9DVUVJAAAANH+/AAAXAADgjszs",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "private/trailing/53",
+   "base64": "/DAuAAAAAAAA///wB/9DVUVJYWJjABYCFENVRUkAAAA1f/8AAAAAAAAARwAAQVpeswA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "signal/None/54",
+   "base64": "/DAyAAAAAAAA///wBQb+AA27oAAcAAhDVUVJAAAANgMQQ1VFSQAAZVPxAAAAAAUAJR5yveI=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/stuffing/55",
+   "base64": "/DAbAAAAAAAA///wAAAACFUGQUJDRHh5//8eH4Uc",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/None/56",
+   "base64": "/DASAAAAAAAA///wAQZ/AABWqIHY",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/stuffing/57",
+   "base64": "/DAxAAAAAAAA///wAAAAHlUGQUJDRHh5AhRDVUVJAAAAOX//AABTxVAAAFMAAP//AOPqPA==",
+   "rules": [
+    "SC014"
+   ],
+   "problems": []
+  },
+  {
+   "name": "signal/command/58",
+   "base64": "/DAaAAAAAAAA///wBAZ/AAhVBkFCQ0R4efcfPbc=",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "private/section/59",
+   "base64": "/DARAAAAAAAA///wB/9DVUVJYWJjACQDEENVRUkAAGVT8QAAAAAFACUDEENVRUkAAGVT8QAAAAAFACVkrMkw",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/None/60",
+   "base64": "/DATAAAAAAAA///wAgEAAQAAG+KM8g==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "schedule/stuffing/61",
+   "base64": "/DA4AAAAAAAA///wDwQBAAAAPX/fU3JOAAAAAAAAFgIUQ1VFSQAAAD1//wAAAAAAAABfAAD//0lLMdg=",
+   "rules": [
+    "SC014"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/stuffing/62",
+   "base64": "/DAnAAAAAAAA///wFAUAAAA+f+/+AA27oP4AQesAAAAAAAAA//+6rYFi",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/legacy/63",
+   "base64": "/DAxAAAAAAAA/////wUAAAA/f8/+AA27oAAAAAAAEQIPQ1VFSQAAAD9/vwAAMwAAHRP9gw==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/None+cut/64",
+   "base64": "/DAdAAAAAAAA///wAAA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/loop/65",
+   "base64": "/DAqAAAAAAAA///wB/9DVUVJYWJjABYDEENVRUkAAGVT8QAAAAAFACUrbgbm",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "schedule/table/66",
+   "base64": "/TAyAAAAAAAA///wDwQBAAAAQn/fU3JOAAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJXmC0MQ=",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "null/section/67",
+   "base64": "/DARAAAAAAAA///wAAAAAHYd07Y=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/None/68",
+   "base64": "/DA7AAAAAAAA///wFAUAAABEf2/+AA27oP4AAAAAAAAAAAAWAhRDVUVJAAAARH//AAAAAAAAABkAAGmt7SM=",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "reserved/None+cut/69",
+   "base64": "/DATAAAAAAAA///wAgIAAQAAwPUk",
+   "rules": [
+    "SC009",
+    "SC011",
+    "SC013"
+   ],
+   "problems": [
+    "command_type",
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/stuffing/70",
+   "base64": "/DAiAAAAAAAA///wB/9DVUVJYWJjAAhVBkFCQ0R4ef//kgfmeQ==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/section/71",
+   "base64": "/DARAAAAAAAA///wFAUAAABHf+/+AA27oP4Ah/SwAAAAAAAAk9vtbA==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "null/table/72",
+   "base64": "/TARAAAAAAAA///wAAAAAFmqbIw=",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "signal/trailing/73",
+   "base64": "/DAsAAAAAAAA///wBQb+AA27oAAWAhRDVUVJAAAASX//AAAYuCAAAEIAAPfF618A",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "reserved/legacy/74",
+   "base64": "/DAvAAAAAAAA/////wgAAQAcAxBDVUVJAABlU/EAAAAABQAlAAhDVUVJAAAASmwD3YE=",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "undecodable"
+   ]
+  },
+  {
+   "name": "signal/legacy/75",
+   "base64": "/DAkAAAAAAAA/////wZ/ABIDEENVRUkAAGVT8QAAAAAFACVyJfwb",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/loop/76",
+   "base64": "/DAdAAAAAAAA///wAgIAAQALAAhDVUVJAAAATJnATOQ=",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "signal/stuffing/77",
+   "base64": "/DA2AAAAAAAA///wBQb+AA27oAAeAQpDVUVJMp8xMjMjAxBDVUVJAABlU/EAAAAABQAl//8LkVsZ",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/crc/78",
+   "base64": "/DA7AAAAAAAA///wFAUAAABOf2/+AA27oP4AAAAAAAAAAAAWAhRDVUVJAAAATn//AAAAAAAAAC4AAAAAAAE=",
+   "rules": [
+    "SC013",
+    "SC014",
+    "SC015"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "signal/None/79",
+   "base64": "/DAoAAAAAAAA///wAQZ/ABYCFENVRUkAAABPf/8AACD1gAAAPwAAux89sA==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/section/80",
+   "base64": "/DARAAAAAAAA///wBQb+AA27oAAIVQZBQkNEeHmWeQJB",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/None/81",
+   "base64": "/DATAAAAAAAA///wAggAAQAAEwbseQ==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "signal/None/82",
+   "base64": "/DASAAAAAAAA///wAQZ/AABWqIHY",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/section/83",
+   "base64": "/DARAAAAAAAA///wAAAAFgIUQ1VFSQAAAFN//wAAPyvgAABaAABJymwz",
+   "rules": [
+    "SC009",
+    "SC012",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "descriptor_loop",
+    "section_length"
+   ]
+  },
+  {
+   "name": "insert/trailing/84",
+   "base64": "/DAgAAAAAAAA///wDwUAAABUf8/+AA27oAAAAAAAAMJJZ9sA",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "reserved/stuffing/85",
+   "base64": "/DAtAAAAAAAA///wAgEAAQAYAQpDVUVJMp8xMjMjAQpDVUVJMp8xMjMj//8Vd6aB",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "insert/table+cut/86",
+   "base64": "/TAlAAAAAAAA///wFAUAAA==",
+   "rules": [
+    "SC008",
+    "SC009"
+   ],
+   "problems": [
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "null/legacy/87",
+   "base64": "/DAjAAAAAAAA/////wAAEgMQQ1VFSQAAZVPxAAAAAAUAJVtfsbU=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/stuffing/88",
+   "base64": "/DATAAAAAAAA///wAAAAAP//mi85dQ==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/crc/89",
+   "base64": "/DApAAAAAAAA///wAggAAQAWAhRDVUVJAAAAWX//AAAflfAAABkAAAAAAAE=",
+   "rules": [
+    "SC011",
+    "SC013"
+   ],
+   "problems": [
+    "command_type",
+    "crc"
+   ]
+  },
+  {
+   "name": "insert/loop+cut/90",
+   "base64": "/DAvAAAAAAAA///wFAUAAABaf2/+AA27oP4Af7dQAAAAAAALAAhDVUU=",
+   "rules": [
+    "SC009",
+    "SC012",
+    "SC013",
+    "SC015"
+   ],
+   "problems": [
+    "crc",
+    "descriptor_loop",
+    "section_length"
+   ]
+  },
+  {
+   "name": "null/stuffing/91",
+   "base64": "/DAnAAAAAAAA///wAAAAFAEKQ1VFSTKfMTIzI1UGQUJDRHh5///JlBne",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/None/92",
+   "base64": "/DAkAAAAAAAA///wB/9DVUVJYWJjAAwBCkNVRUkynzEyMyOuBQOJ",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/section/93",
+   "base64": "/DARAAAAAAAA///wB/9DVUVJYWJjAAoACENVRUkAAABdkDtiEQ==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "schedule/None/94",
+   "base64": "/DAqAAAAAAAA///wDwQBAAAAXn/fU3JOAAAAAAAACgAIQ1VFSQAAAF50wfxk",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/95",
+   "base64": "/DAgAAAAAAAA///wDwQBAAAAX3/fU3JOAAAAAAAAANc2AZo=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/legacy/96",
+   "base64": "/DATAAAAAAAA/////wEAAQAAhTvLAw==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "undecodable"
+   ]
+  },
+  {
+   "name": "reserved/crc/97",
+   "base64": "/DApAAAAAAAA///wAgMAAQAWAhRDVUVJAAAAYX//AAAAAAAAAEkAAAAAAAE=",
+   "rules": [
+    "SC011",
+    "SC013",
+    "SC014"
+   ],
+   "problems": [
+    "command_type",
+    "crc"
+   ]
+  },
+  {
+   "name": "null/None/98",
+   "base64": "/DAbAAAAAAAA///wAAAACgAIQ1VFSQAAAGKha8Dj",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/loop/99",
+   "base64": "/DAoAAAAAAAA///wDwQBAAAAY3/fU3JOAAAAAAAABwIGQUJDRHh5YCKUvw==",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "reserved/command/100",
+   "base64": "/DAdAAAAAAAA///wBUAAAQAKAAhDVUVJAAAAZCcSE7I=",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "null/None/101",
+   "base64": "/DA5AAAAAAAA///wAAAAKAIUQ1VFSQAAAGV//wAAAAAAAAAAAAADEENVRUkAAGVT8QAAAAAFACUC8/DB",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/legacy+cut/102",
+   "base64": "/DARAAAAAAAA/////wA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "signal/stuffing/103",
+   "base64": "/DAgAAAAAAAA///wBQb+AA27oAAIAgZBQkNEeHn//+6dfZQ=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/None/104",
+   "base64": "/DARAAAAAAAA///wAAAAAHYd07Y=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/None/105",
+   "base64": "/DASAAAAAAAA///wAQZ/AABWqIHY",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/stuffing/106",
+   "base64": "/DA/AAAAAAAA///wFAUAAABqf2/+AA27oP4AAAAAAAAAAAAYAQpDVUVJMp8xMjMjAQpDVUVJMp8xMjMj///NlPc6",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/crc/107",
+   "base64": "/DA8AAAAAAAA///wDwUAAABrf0/+AA27oAAAAAAAHAMQQ1VFSQAAZVPxAAAAAAUAJQAIQ1VFSQAAAGsAAAAB",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "private/None/108",
+   "base64": "/DAgAAAAAAAA///wB/9DVUVJYWJjAAgCBkFCQ0R4ecDPleU=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/None/109",
+   "base64": "/DASAAAAAAAA///wAQZ/AABWqIHY",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/table/110",
+   "base64": "/TA/AAAAAAAA///wAgIAAQAsAhRDVUVJAAAAbn//AACja/AAAF8AAAIUQ1VFSQAAAG5//wAAo2vwAABGAACYngzg",
+   "rules": [
+    "SC008",
+    "SC011",
+    "SC014"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "insert/crc/111",
+   "base64": "/DAlAAAAAAAA///wFAUAAABvf2/+AA27oP4AAAAAAAAAAAAAAAAAAQ==",
+   "rules": [
+    "SC013",
+    "SC015"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "schedule/crc/112",
+   "base64": "/DA8AAAAAAAA///wDwQBAAAAcH/fU3JOAAAAAAAAHAAIQ1VFSQAAAHADEENVRUkAAGVT8QAAAAAFACUAAAAB",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "reserved/legacy/113",
+   "base64": "/DApAAAAAAAA/////wIAAQAWAhRDVUVJAAAAcX//AAAAAAAAAF8AANV+y0E=",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "undecodable"
+   ]
+  },
+  {
+   "name": "schedule/table/114",
+   "base64": "/TAyAAAAAAAA///wDwQBAAAAcn/fU3JOAAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJUol1fY=",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/command/115",
+   "base64": "/DAvAAAAAAAA///wEwUAAABzf2/+AA27oP4AAAAAAAAAAAAKAAhDVUVJAAAAc8ZgzXo=",
+   "rules": [
+    "SC010",
+    "SC015"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "signal/None/116",
+   "base64": "/DAeAAAAAAAA///wAQZ/AAwBCkNVRUkynzEyMyNZXcBC",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/legacy/117",
+   "base64": "/DA3AAAAAAAA/////wUAAAB1f2/+AA27oP4AVoRwAAAAAAASAxBDVUVJAABlU/EAAAAABQAleJcouQ==",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "signal/None/118",
+   "base64": "/DAjAAAAAAAA///wAQZ/ABECD0NVRUkAAAB2f78AAB8AAItgfj0=",
+   "rules": [
+    "SC014"
+   ],
+   "problems": []
+  },
+  {
+   "name": "signal/loop/119",
+   "base64": "/DAcAAAAAAAA///wAQZ/AAgACENVRUkAAAB3YbYAFw==",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "insert/legacy/120",
+   "base64": "/DAgAAAAAAAA/////wUAAAB4f8/+AA27oAAAAAAAAGwrDHE=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/legacy/121",
+   "base64": "/DAgAAAAAAAA/////wQBAAAAeX/fU3JOAAAAAAAAAJ+KZg4=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/loop+cut/122",
+   "base64": "/DAxAAAAAAAA///wFAUAAAB6f+/+AA27oP4AQesAAA==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/stuffing/123",
+   "base64": "/DAmAAAAAAAA///wAgEAAQARAg9DVUVJAAAAe3+/AAAmAAD//ws7FCs=",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "null/None+cut/124",
+   "base64": "/DA1AAAAAAAA///wAAAAJAMQQ1VF",
+   "rules": [
+    "SC009",
+    "SC012",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "descriptor_loop",
+    "section_length"
+   ]
+  },
+  {
+   "name": "reserved/crc+cut/125",
+   "base64": "/DAtAAAAAAAA/w==",
+   "rules": [],
+   "problems": [
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/legacy/126",
+   "base64": "/DAsAAAAAAAA/////wUAAAB+f8/+AA27oAAAAAAADAEKQ1VFSTKfMTIzIynbRz0=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/None/127",
+   "base64": "/DAfAAAAAAAA///wAggAAQAMAQpDVUVJMp8xMjMjuvo3nA==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "schedule/None/128",
+   "base64": "/DAgAAAAAAAA///wDwQBAAAAgH/fU3JOAAAAAAAAANtR6yU=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/None+cut/129",
+   "base64": "/DA3AAAAAAAA///wAgIAAQAkAxBDVUVJAABlU/EAAAAABQAlAxBDVUU=",
+   "rules": [
+    "SC009",
+    "SC011",
+    "SC012",
+    "SC013"
+   ],
+   "problems": [
+    "command_type",
+    "crc",
+    "descriptor_loop",
+    "section_length"
+   ]
+  },
+  {
+   "name": "insert/stuffing/130",
+   "base64": "/DAzAAAAAAAA///wFAUAAACCf2/+AA27oP4AAAAAAAAAAAAMAQpDVUVJMp8xMjMj//8VgTuZ",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "private/section/131",
+   "base64": "/DARAAAAAAAA///wB/9DVUVJYWJjABYCFENVRUkAAACDf/8AAAAAAAAASwAAz7MzQQ==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "null/crc/132",
+   "base64": "/DARAAAAAAAA///wAAAAAAAAAAE=",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "private/section/133",
+   "base64": "/DARAAAAAAAA///wB/9DVUVJYWJjABIACENVRUkAAACFAgZBQkNEeHlu+WsX",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/loop/134",
+   "base64": "/DATAAAAAAAA///wAggAAQAEAAKapQ==",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "insert/section/135",
+   "base64": "/DARAAAAAAAA///wFAUAAACHf+/+AA27oP4AgnZwAAAAAAAWAhRDVUVJAAAAh3//AACCdnAAAAEAAMI49/s=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/legacy/136",
+   "base64": "/DBDAAAAAAAA/////wUAAACIf2/+AA27oP4AAAAAAAAAAAAeAgZBQkNEeHkCFENVRUkAAACIf/8AAAAAAAAASAAAhXbhMA==",
+   "rules": [
+    "SC014",
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/loop/137",
+   "base64": "/DAlAAAAAAAA///wFAUAAACJf+/+AA27oP4AAAAAAAAAAAAExgXROQ==",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "null/trailing/138",
+   "base64": "/DAnAAAAAAAA///wAAAAFgEKQ1VFSTKfMTIzIwAIQ1VFSQAAAIpuQdYrAA==",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "insert/loop/139",
+   "base64": "/DAlAAAAAAAA///wFAUAAACLf+/+AA27oP4AAAAAAAAAAAAE0jLBiw==",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "private/legacy/140",
+   "base64": "/DAgAAAAAAAA//////9DVUVJYWJjAAhVBkFCQ0R4eV4+6oI=",
+   "rules": [],
+   "problems": [
+    "undecodable"
+   ]
+  },
+  {
+   "name": "reserved/trailing/141",
+   "base64": "/DATAAAAAAAA///wAggAAQAAEwbseQA=",
+   "rules": [
+    "SC009",
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "section_length"
+   ]
+  },
+  {
+   "name": "null/loop+cut/142",
+   "base64": "/DARAAAAAA==",
+   "rules": [],
+   "problems": [
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/trailing+cut/143",
+   "base64": "/DAfAAAAAAAA///wAg==",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "null/loop/144",
+   "base64": "/DAdAAAAAAAA///wAAAADQEKQ1VFSTKfMTIzI70WvWg=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "private/None/145",
+   "base64": "/DAqAAAAAAAA///wB/9DVUVJYWJjABIACENVRUkAAACRAgZBQkNEeHk4tZtJ",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/trailing/146",
+   "base64": "/DAxAAAAAAAA///wAAAAIAIUQ1VFSQAAAJJ//wAAAAAAAAAnAAAACENVRUkAAACSRj2KcgA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "reserved/None/147",
+   "base64": "/DATAAAAAAAA///wAkAAAQAAVCXoIQ==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "signal/command/148",
+   "base64": "/DAeAAAAAAAA///wBAb+AA27oAAIVQZBQkNEeHkAyiNn",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "insert/stuffing/149",
+   "base64": "/DAxAAAAAAAA///wFAUAAACVf2/+AA27oP4AJ9NQAAAAAAAKAAhDVUVJAAAAlf//C8skxg==",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/table/150",
+   "base64": "/TAwAAAAAAAA///wDwQBAAAAln/fU3JOAAAAAAAAEAIGQUJDRHh5AgZBQkNEeHkI+gB1",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "null/trailing/151",
+   "base64": "/DARAAAAAAAA///wAAAAAHYd07YA",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "null/command/152",
+   "base64": "/DAbAAAAAAAA///wAQAACgAIQ1VFSQAAAJhAriX9",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "insert/crc/153",
+   "base64": "/DA3AAAAAAAA///wFAUAAACZf+/+AA27oP4Aab5QAAAAAAASAxBDVUVJAABlU/EAAAAABQAlAAAAAQ==",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "signal/crc/154",
+   "base64": "/DAeAAAAAAAA///wAQZ/AAwBCkNVRUkynzEyMyMAAAAB",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "private/stuffing/155",
+   "base64": "/DAkAAAAAAAA///wB/9DVUVJYWJjAAoACENVRUkAAACb///J0Kyw",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/loop/156",
+   "base64": "/DA3AAAAAAAA///wAgEAAQAjAxBDVUVJAABlU/EAAAAABQAlAxBDVUVJAABlU/EAAAAABQAl4C6W6w==",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "private/loop/157",
+   "base64": "/DAkAAAAAAAA///wB/9DVUVJYWJjAAoBCkNVRUkynzEyMyPUXsz5",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "null/stuffing/158",
+   "base64": "/DAfAAAAAAAA///wAAAADAEKQ1VFSTKfMTIzI///ZFE78Q==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/legacy+cut/159",
+   "base64": "/DAqAAAAAAAA/////wQBAAAAn3/fU3JOAAAAAAAACgAIQ1VFSQAAAJ/UE8w=",
+   "rules": [
+    "SC009",
+    "SC012",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "descriptor_loop",
+    "section_length"
+   ]
+  },
+  {
+   "name": "schedule/legacy/160",
+   "base64": "/DA6AAAAAAAA/////wQBAAAAoH/fU3JOAAAAAAAAGlUGQUJDRHh5AxBDVUVJAABlU/EAAAAABQAlf9fHxg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/crc+cut/161",
+   "base64": "/DAeAAAAAAAA///wAQY=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/None/162",
+   "base64": "/DATAAAAAAAA///wAkAAAQAAVCXoIQ==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "insert/command/163",
+   "base64": "/DA3AAAAAAAA///wEwUAAACjf+/+AA27oP4AlFDAAAAAAAASAxBDVUVJAABlU/EAAAAABQAl1fkMOg==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "insert/trailing/164",
+   "base64": "/DA9AAAAAAAA///wFAUAAACkf2/+AA27oP4AH5XwAAAAAAAYAQpDVUVJMp8xMjMjAQpDVUVJMp8xMjMjW4JdbAA=",
+   "rules": [
+    "SC009",
+    "SC015"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "null/legacy/165",
+   "base64": "/DARAAAAAAAA/////wAAAEN3X98=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/command/166",
+   "base64": "/DAvAAAAAAAA///wFQUAAACmf+/+AA27oP4AAAAAAAAAAAAKAAhDVUVJAAAApsW/mzk=",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "signal/table/167",
+   "base64": "/TAcAAAAAAAA///wAQZ/AAoACENVRUkAAACnUb817A==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/168",
+   "base64": "/DA2AAAAAAAA///wDwQBAAAAqH/fU3JOAAAAAAAAFgIUQ1VFSQAAAKh//wAAAAAAAABTAADaszV0",
+   "rules": [
+    "SC014"
+   ],
+   "problems": []
+  },
+  {
+   "name": "null/None/169",
+   "base64": "/DAnAAAAAAAA///wAAAAFgIUQ1VFSQAAAKl//wAAAAAAAABDAADjB6aZ",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/stuffing/170",
+   "base64": "/DAvAAAAAAAA///wFAUAAACqf+/+AA27oP4AZZ+gAAAAAAAIAgZBQkNEeHn//z5iS7A=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/stuffing/171",
+   "base64": "/DApAAAAAAAA///wAAAAFgIUQ1VFSQAAAKt//wAAJRQwAAA2AAD///ycDfc=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/section/172",
+   "base64": "/DARAAAAAAAA///wDwQBAAAArH/fU3JOAAAAAAAACgAIQ1VFSQAAAKxi8A0P",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/loop/173",
+   "base64": "/DAYAAAAAAAA///wB/9DVUVJYWJjAAA3ZYa/",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/loop/174",
+   "base64": "/DAYAAAAAAAA///wB/9DVUVJYWJjAAQkYfBj",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "null/stuffing/175",
+   "base64": "/DApAAAAAAAA///wAAAAFgEKQ1VFSTKfMTIzIwAIQ1VFSQAAAK///6vbXiU=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/legacy/176",
+   "base64": "/DAoAAAAAAAA/////wZ/ABYCFENVRUkAAACwf/8AAH5XwAAAPgAABCYgvg==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/stuffing/177",
+   "base64": "/DAaAAAAAAAA///wB/9DVUVJYWJjAAD//8kySW4=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/trailing/178",
+   "base64": "/DAdAAAAAAAA///wAgEAAQAKAAhDVUVJAAAAsraLqCgA",
+   "rules": [
+    "SC009",
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "section_length"
+   ]
+  },
+  {
+   "name": "private/section/179",
+   "base64": "/DARAAAAAAAA///wB/9DVUVJYWJjABYACENVRUkAAACzAQpDVUVJMp8xMjMjUnu48Q==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/legacy/180",
+   "base64": "/DAiAAAAAAAA//////9DVUVJYWJjAAoACENVRUkAAAC0NIr5GA==",
+   "rules": [],
+   "problems": [
+    "undecodable"
+   ]
+  },
+  {
+   "name": "private/loop/181",
+   "base64": "/DAuAAAAAAAA///wB/9DVUVJYWJjABcCFENVRUkAAAC1f/8AAEdpQAAAVAAAcW2HIQ==",
+   "rules": [
+    "SC012",
+    "SC014"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "reserved/loop/182",
+   "base64": "/DAlAAAAAAAA///wAkAAAQATAxBDVUVJAABlU/EAAAAABQAlGxQA9g==",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "reserved/loop/183",
+   "base64": "/DAnAAAAAAAA///wAkAAAQAVVQZBQkNEeHkBCkNVRUkynzEyMyPaca7V",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "insert/legacy+cut/184",
+   "base64": "/DAyAAAAAAAA/////wUAAAC4f0/+AA0=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/command/185",
+   "base64": "/DAtAAAAAAAA///wFQUAAAC5f2/+AA27oP4AAAAAAAAAAAAIAgZBQkNEeHkmNYv6",
+   "rules": [
+    "SC010",
+    "SC015"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "reserved/None/186",
+   "base64": "/DAfAAAAAAAA///wAgEAAQAMAQpDVUVJMp8xMjMjE7CMKQ==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "reserved/table/187",
+   "base64": "/TAbAAAAAAAA///wAggAAQAIVQZBQkNEeHkx7puM",
+   "rules": [
+    "SC008",
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "signal/stuffing/188",
+   "base64": "/DAiAAAAAAAA///wBQb+AA27oAAKAAhDVUVJAAAAvP///Gf8Jw==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/189",
+   "base64": "/DAgAAAAAAAA///wDwQBAAAAvX/fU3JOAAAAAAAAABjffpk=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/command/190",
+   "base64": "/DA9AAAAAAAA///wEwUAAAC+f+/+AA27oP4AAAAAAAAAAAAYAQpDVUVJMp8xMjMjAQpDVUVJMp8xMjMjGO0nxg==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "insert/section/191",
+   "base64": "/DARAAAAAAAA///wFAUAAAC/f+/+AA27oP4AgnZwAAAAAAAWAhRDVUVJAAAAv3//AACCdnAAACIAADfrg2A=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/trailing/192",
+   "base64": "/DAiAAAAAAAA///wB/9DVUVJYWJjAAoACENVRUkAAADA1d7O5gA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "insert/section/193",
+   "base64": "/DARAAAAAAAA///wFAUAAADBf2/+AA27oP4AAAAAAAAAAAAWAAhDVUVJAAAAwQEKQ1VFSTKfMTIzI3lIEt4=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/None/194",
+   "base64": "/DAbAAAAAAAA///wAkAAAQAIAgZBQkNEeHnNqeql",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "private/legacy/195",
+   "base64": "/DAYAAAAAAAA//////9DVUVJYWJjAACvHkch",
+   "rules": [],
+   "problems": [
+    "undecodable"
+   ]
+  },
+  {
+   "name": "signal/command+cut/196",
+   "base64": "/DAxAAAAAAAA///wBAb+AA27oAAbAg9DVUVJAA==",
+   "rules": [
+    "SC009",
+    "SC010",
+    "SC012",
+    "SC013"
+   ],
+   "problems": [
+    "command_length",
+    "crc",
+    "descriptor_loop",
+    "section_length"
+   ]
+  },
+  {
+   "name": "signal/None/197",
+   "base64": "/DAaAAAAAAAA///wAQZ/AAgCBkFCQ0R4eSX1HTc=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/None/198",
+   "base64": "/DAvAAAAAAAA///wFAUAAADGf2/+AA27oP4Ac1tAAAAAAAAKAAhDVUVJAAAAxhKncMM=",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/199",
+   "base64": "/DAgAAAAAAAA///wDwQBAAAAx3/fU3JOAAAAAAAAAJsDSFY=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/section/200",
+   "base64": "/DARAAAAAAAA///wAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJXI2d/w=",
+   "rules": [
+    "SC009",
+    "SC012",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "descriptor_loop",
+    "section_length"
+   ]
+  },
+  {
+   "name": "schedule/section/201",
+   "base64": "/DARAAAAAAAA///wDwQBAAAAyX/fU3JOAAAAAAAAIgEKQ1VFSTKfMTIzIwIUQ1VFSQAAAMl//wAAgnZwAABdAACzTU+g",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/loop/202",
+   "base64": "/DAbAAAAAAAA///wAggAAQAHVQZBQkNEeHmIPlev",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "private/loop/203",
+   "base64": "/DApAAAAAAAA///wB/9DVUVJYWJjABACD0NVRUkAAADLf78AABkAAEYDrDI=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "private/None/204",
+   "base64": "/DAkAAAAAAAA///wB/9DVUVJYWJjAAwBCkNVRUkynzEyMyOuBQOJ",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/stuffing/205",
+   "base64": "/DBFAAAAAAAA///wFAUAAADNf2/+AA27oP4AZEAQAAAAAAAeAxBDVUVJAABlU/EAAAAABQAlAQpDVUVJMp8xMjMj//9tgY8k",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "private/legacy/206",
+   "base64": "/DAYAAAAAAAA//////9DVUVJYWJjAACvHkch",
+   "rules": [],
+   "problems": [
+    "undecodable"
+   ]
+  },
+  {
+   "name": "insert/command/207",
+   "base64": "/DAlAAAAAAAA///wEwUAAADPf+/+AA27oP4AAAAAAAAAAAAAw7d2tA==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "null/stuffing/208",
+   "base64": "/DATAAAAAAAA///wAAAAAP//mi85dQ==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/section/209",
+   "base64": "/DARAAAAAAAA///wAQZ/AAoACENVRUkAAADR/Z3BYg==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/command/210",
+   "base64": "/DAuAAAAAAAA///wCP9DVUVJYWJjABYACENVRUkAAADSAQpDVUVJMp8xMjMjknf5rQ==",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "null/table/211",
+   "base64": "/TAvAAAAAAAA///wAAAAHgEKQ1VFSTKfMTIzIwMQQ1VFSQAAZVPxAAAAAAUAJZHYNQk=",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/212",
+   "base64": "/DAgAAAAAAAA///wDwQBAAAA1H/fU3JOAAAAAAAAABDlb7Q=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/213",
+   "base64": "/DAsAAAAAAAA///wDwQBAAAA1X/fU3JOAAAAAAAADAEKQ1VFSTKfMTIzI0k06RY=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/section/214",
+   "base64": "/DARAAAAAAAA///wDwQBAAAA1n/fU3JOAAAAAAAACgAIQ1VFSQAAANapuxWp",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/loop/215",
+   "base64": "/DAuAAAAAAAA///wB/9DVUVJYWJjABcCFENVRUkAAADXf/8AAAAAAAAASAAAgzErzQ==",
+   "rules": [
+    "SC012",
+    "SC014"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "insert/command/216",
+   "base64": "/DAqAAAAAAAA///wEAUAAADYf8/+AA27oAAAAAAACgAIQ1VFSQAAANj9yOj5",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "reserved/section/217",
+   "base64": "/DARAAAAAAAA///wAgMAAQAUAgZBQkNEeHkBCkNVRUkynzEyMyNKhMV2",
+   "rules": [
+    "SC009",
+    "SC011",
+    "SC013"
+   ],
+   "problems": [
+    "command_type",
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/None/218",
+   "base64": "/DAYAAAAAAAA///wB/9DVUVJYWJjAAA3ZYa/",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/crc/219",
+   "base64": "/DAqAAAAAAAA///wDwQBAAAA23/fU3JOAAAAAAAACgAIQ1VFSQAAANsAAAAB",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "insert/None/220",
+   "base64": "/DAsAAAAAAAA///wDwUAAADcf0/+AA27oAAAAAAADAEKQ1VFSTKfMTIzI41Smss=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/table/221",
+   "base64": "/TAqAAAAAAAA///wDwQBAAAA3X/fU3JOAAAAAAAACgAIQ1VFSQAAAN3xXtan",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "null/crc/222",
+   "base64": "/DAjAAAAAAAA///wAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJQAAAAE=",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "signal/None/223",
+   "base64": "/DAeAAAAAAAA///wBQb+AA27oAAIAgZBQkNEeHmChRpy",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/loop+cut/224",
+   "base64": "/DAlAAAAAAAA///wFAUAAADgf+/+AA27oP4AjtKAAAAAAA==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/None/225",
+   "base64": "/DAlAAAAAAAA///wAkAAAQASAxBDVUVJAABlU/EAAAAABQAlEQ+Irw==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "schedule/trailing/226",
+   "base64": "/DAgAAAAAAAA///wDwQBAAAA4n/fU3JOAAAAAAAAALUj/Z0A",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "null/command/227",
+   "base64": "/DAdAAAAAAAA///wAAAADAEKQ1VFSTKfMTIzI1Wy620=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/None/228",
+   "base64": "/DA7AAAAAAAA///wFAUAAADkf2/+AA27oP4ACD1gAAAAAAAWAhRDVUVJAAAA5H//AAAIPWAAAE4AAFG4NBs=",
+   "rules": [
+    "SC014",
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "private/stuffing/229",
+   "base64": "/DAiAAAAAAAA///wB/9DVUVJYWJjAAgCBkFCQ0R4ef//j77lfQ==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/legacy/230",
+   "base64": "/DAlAAAAAAAA/////wUAAADmf+/+AA27oP4AYuCAAAAAAAAAyXAvQA==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/crc/231",
+   "base64": "/DAgAAAAAAAA///wDwQBAAAA53/fU3JOAAAAAAAAAAAAAAE=",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "reserved/table/232",
+   "base64": "/TAdAAAAAAAA///wAgMAAQAKAAhDVUVJAAAA6F45dfE=",
+   "rules": [
+    "SC008",
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "insert/None/233",
+   "base64": "/DAyAAAAAAAA///wDwUAAADpf8/+AA27oAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJctq3yc=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/section/234",
+   "base64": "/DARAAAAAAAA///wAgIAAQAAn5paEQ==",
+   "rules": [
+    "SC009",
+    "SC011",
+    "SC013"
+   ],
+   "problems": [
+    "command_type",
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/stuffing+cut/235",
+   "base64": "/DAnAAAAAAAA///w",
+   "rules": [],
+   "problems": [
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/section/236",
+   "base64": "/DARAAAAAAAA///wB/9DVUVJYWJjAAwBCkNVRUkynzEyMyMJhqds",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "reserved/legacy/237",
+   "base64": "/DAdAAAAAAAA/////0AAAQAKAAhDVUVJAAAA7c+C0ko=",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "undecodable"
+   ]
+  },
+  {
+   "name": "reserved/trailing+cut/238",
+   "base64": "/DApAAAAAAAA",
+   "rules": [],
+   "problems": [
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/stuffing/239",
+   "base64": "/DA0AAAAAAAA///wDwUAAADvf0/+AA27oAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJf//r4Ds+g==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/section/240",
+   "base64": "/DARAAAAAAAA///wDwQBAAAA8H/fU3JOAAAAAAAACgAIQ1VFSQAAAPD3MyAb",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "null/stuffing/241",
+   "base64": "/DATAAAAAAAA///wAAAAAP//mi85dQ==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/None/242",
+   "base64": "/DAiAAAAAAAA///wB/9DVUVJYWJjAAoACENVRUkAAADyCG6YGA==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/crc/243",
+   "base64": "/DAoAAAAAAAA///wAQZ/ABYCFENVRUkAAADzf/8AAKCs0AAALQAAAAAAAQ==",
+   "rules": [
+    "SC013",
+    "SC014"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "schedule/crc/244",
+   "base64": "/DAsAAAAAAAA///wDwQBAAAA9H/fU3JOAAAAAAAADAEKQ1VFSTKfMTIzIwAAAAE=",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "null/stuffing/245",
+   "base64": "/DAdAAAAAAAA///wAAAACgAIQ1VFSQAAAPX//3VPel4=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/table/246",
+   "base64": "/TAiAAAAAAAA///wB/9DVUVJYWJjAAoACENVRUkAAAD2sCpZ2g==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/247",
+   "base64": "/DAyAAAAAAAA///wDwQBAAAA93/fU3JOAAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJRDrFGY=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/trailing/248",
+   "base64": "/DAvAAAAAAAA///wFAUAAAD4f2/+AA27oP4AAAAAAAAAAAAKAAhDVUVJAAAA+Fe2cF8A",
+   "rules": [
+    "SC009",
+    "SC015"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "null/legacy/249",
+   "base64": "/DAdAAAAAAAA/////wAADAEKQ1VFSTKfMTIzI2eOeaY=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/legacy/250",
+   "base64": "/DAnAAAAAAAA/////wAAFgIUQ1VFSQAAAPp//wAAAr8gAAAwAADAYsxO",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/loop/251",
+   "base64": "/DASAAAAAAAA///wAQZ/AABWqIHY",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/loop/252",
+   "base64": "/DA2AAAAAAAA///wB/9DVUVJYWJjABxVBkFCQ0R4eQIUQ1VFSQAAAPx//wAAejkQAAAyAACdjCox",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "schedule/crc/253",
+   "base64": "/DBDAAAAAAAA///wDwQBAAAA/X/fU3JOAAAAAAAAIwMQQ1VFSQAAZVPxAAAAAAUAJQIPQ1VFSQAAAP1/vwAAMQAAAAAAAQ==",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "null/legacy+cut/254",
+   "base64": "/DAZAAAAAAAA/////wAACFUG",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "signal/legacy+cut/255",
+   "base64": "/DAsAAAAAAAA/////wb+AA27oAAWAhRDVUU=",
+   "rules": [
+    "SC009",
+    "SC012",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "descriptor_loop",
+    "section_length"
+   ]
+  },
+  {
+   "name": "schedule/loop/256",
+   "base64": "/DAsAAAAAAAA///wDwQBAAABAH/fU3JOAAAAAAAACgEKQ1VFSTKfMTIzIwImwgw=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "reserved/table/257",
+   "base64": "/TApAAAAAAAA///wAgIAAQAWAhRDVUVJAAABAX//AAAAAAAAAD4AAMKTgoc=",
+   "rules": [
+    "SC008",
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "schedule/loop/258",
+   "base64": "/DAgAAAAAAAA///wDwQBAAABAn/fU3JOAAAAAAAAAOi0/eI=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/command/259",
+   "base64": "/DAwAAAAAAAA///wAgZ/AB4DEENVRUkAAGVT8QAAAAAFACUBCkNVRUkynzEyMyMR9y9I",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "private/crc/260",
+   "base64": "/DA2AAAAAAAA///wB/9DVUVJYWJjAB5VBkFCQ0R4eQIUQ1VFSQAAAQR//wAAAAAAAABIAAAAAAAB",
+   "rules": [
+    "SC013",
+    "SC014"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "null/crc/261",
+   "base64": "/DAiAAAAAAAA///wAAAAEQIPQ1VFSQAAAQV/vwAADQAAAAAAAQ==",
+   "rules": [
+    "SC013",
+    "SC014"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "private/stuffing/262",
+   "base64": "/DAyAAAAAAAA///wB/9DVUVJYWJjABgBCkNVRUkynzEyMyMBCkNVRUkynzEyMyP//wU4vc4=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/legacy/263",
+   "base64": "/DA2AAAAAAAA/////wUAAAEHf0/+AA27oAAAAAAAFgEKQ1VFSTKfMTIzIwAIQ1VFSQAAAQclcFxu",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/command/264",
+   "base64": "/DAqAAAAAAAA///wEgQBAAABCH/fU3JOAAAAAAAACgAIQ1VFSQAAAQg2Uy8g",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "null/crc/265",
+   "base64": "/DARAAAAAAAA///wAAAAAAAAAAE=",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "signal/loop/266",
+   "base64": "/DAjAAAAAAAA///wAQZ/ABICD0NVRUkAAAEKf78AABEAAAad3lA=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "insert/legacy/267",
+   "base64": "/DAlAAAAAAAA/////wUAAAELf+/+AA27oP4AAAAAAAAAAAAAWRRrsQ==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/stuffing+cut/268",
+   "base64": "/DAiAAAAAA==",
+   "rules": [],
+   "problems": [
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/legacy/269",
+   "base64": "/DAiAAAAAAAA//////9DVUVJYWJjAAoACENVRUkAAAENeWRFtQ==",
+   "rules": [],
+   "problems": [
+    "undecodable"
+   ]
+  },
+  {
+   "name": "null/None/270",
+   "base64": "/DAtAAAAAAAA///wAAAAHAMQQ1VFSQAAZVPxAAAAAAUAJQAIQ1VFSQAAAQ6qvC5H",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/loop/271",
+   "base64": "/DAlAAAAAAAA///wFAUAAAEPf+/+AA27oP4AAAAAAAAAAAABw5pDuQ==",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "reserved/None/272",
+   "base64": "/DAdAAAAAAAA///wAkAAAQAKAAhDVUVJAAABEMi9hPM=",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "insert/crc/273",
+   "base64": "/DAlAAAAAAAA///wFAUAAAERf+/+AA27oP4AAAAAAAAAAAAAAAAAAQ==",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "insert/None/274",
+   "base64": "/DAvAAAAAAAA///wFAUAAAESf+/+AA27oP4ABt3QAAAAAAAKAAhDVUVJAAABEtXBs+k=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/None/275",
+   "base64": "/DAdAAAAAAAA///wAAAADAEKQ1VFSTKfMTIzI1Wy620=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/section/276",
+   "base64": "/DARAAAAAAAA///wAQZ/ABYBCkNVRUkynzEyMyMACENVRUkAAAEUt/eFYQ==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "signal/section/277",
+   "base64": "/DARAAAAAAAA///wBQb+AA27oAAaAxBDVUVJAABlU/EAAAAABQAlVQZBQkNEeHnt2ahC",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "schedule/table+cut/278",
+   "base64": "/TA2AAAAAAAA///wDwQBAAABFn/fU3JOAAAAAAAAFgAIQ1VFSQA=",
+   "rules": [
+    "SC008",
+    "SC009",
+    "SC012",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "descriptor_loop",
+    "section_length"
+   ]
+  },
+  {
+   "name": "signal/legacy/279",
+   "base64": "/DAgAAAAAAAA/////wb+AA27oAAKAAhDVUVJAAABF3Zi66I=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/section/280",
+   "base64": "/DARAAAAAAAA///wAkAAAQAAC0qWVQ==",
+   "rules": [
+    "SC009",
+    "SC011",
+    "SC013"
+   ],
+   "problems": [
+    "command_type",
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "signal/section/281",
+   "base64": "/DARAAAAAAAA///wAQZ/AAA1eb/5",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "null/table/282",
+   "base64": "/TAjAAAAAAAA///wAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJbNMK3Q=",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "private/loop/283",
+   "base64": "/DAkAAAAAAAA///wB/9DVUVJYWJjAAsBCkNVRUkynzEyMyM8+pr8",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "reserved/None/284",
+   "base64": "/DAbAAAAAAAA///wAgIAAQAIAgZBQkNEeHnKjWEe",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "schedule/legacy/285",
+   "base64": "/DA5AAAAAAAA/////wQBAAABHX/fU3JOAAAAAAAAGQIGQUJDRHh5Ag9DVUVJAAABHX+/AAAkAACvKcpe",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/stuffing/286",
+   "base64": "/DAbAAAAAAAA///wAAAACAIGQUJDRHh5//8DpoYY",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "private/None/287",
+   "base64": "/DAkAAAAAAAA///wB/9DVUVJYWJjAAwBCkNVRUkynzEyMyOuBQOJ",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/table/288",
+   "base64": "/TAfAAAAAAAA///wAgIAAQAMAQpDVUVJMp8xMjMjYvIeQg==",
+   "rules": [
+    "SC008",
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "signal/stuffing/289",
+   "base64": "/DAeAAAAAAAA///wAQZ/AAoACENVRUkAAAEh//8lWNPq",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/loop/290",
+   "base64": "/DATAAAAAAAA///wAgEAAQABHyORRQ==",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "reserved/table+cut/291",
+   "base64": "/TATAAAAAAAA///wAgIAAQ==",
+   "rules": [
+    "SC008",
+    "SC009"
+   ],
+   "problems": [
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/None/292",
+   "base64": "/DAgAAAAAAAA///wDwUAAAEkf8/+AA27oAAAAAAAAB7sX3o=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/trailing/293",
+   "base64": "/DARAAAAAAAA///wAAAAAHYd07YA",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "schedule/None/294",
+   "base64": "/DAsAAAAAAAA///wDwQBAAABJn/fU3JOAAAAAAAADAEKQ1VFSTKfMTIzIwOEcHM=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/stuffing/295",
+   "base64": "/DAUAAAAAAAA///wAQZ/AAD//22cMPw=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/296",
+   "base64": "/DAyAAAAAAAA///wDwQBAAABKH/fU3JOAAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJTHgdAg=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/None/297",
+   "base64": "/DAdAAAAAAAA///wAgMAAQAKAAhDVUVJAAABKdQaRlg=",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "schedule/table/298",
+   "base64": "/TAgAAAAAAAA///wDwQBAAABKn/fU3JOAAAAAAAAAPsJjLQ=",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/299",
+   "base64": "/DAsAAAAAAAA///wDwQBAAABK3/fU3JOAAAAAAAADAEKQ1VFSTKfMTIzI4OeuNE=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/None/300",
+   "base64": "/DASAAAAAAAA///wAQZ/AABWqIHY",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/legacy/301",
+   "base64": "/DA2AAAAAAAA/////wQBAAABLX/fU3JOAAAAAAAAFgIUQ1VFSQAAAS1//wAAflfAAAAJAAB4XY3h",
+   "rules": [
+    "SC014"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/section/302",
+   "base64": "/DARAAAAAAAA///wFAUAAAEuf+/+AA27oP4AnI4gAAAAAAAKAAhDVUVJAAABLmfWBc4=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/table/303",
+   "base64": "/TA0AAAAAAAA///wDwUAAAEvf0/+AA27oAAAAAAAFFUGQUJDRHh5AQpDVUVJMp8xMjMj6iINqw==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/None/304",
+   "base64": "/DA+AAAAAAAA///wDwUAAAEwf8/+AA27oAAAAAAAHgMQQ1VFSQAAZVPxAAAAAAUAJQEKQ1VFSTKfMTIzI7zZfGM=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/None/305",
+   "base64": "/DAbAAAAAAAA///wAAAACgAIQ1VFSQAAATEGpozh",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/306",
+   "base64": "/DA2AAAAAAAA///wDwQBAAABMn/fU3JOAAAAAAAAFgEKQ1VFSTKfMTIzIwAIQ1VFSQAAATIbgxQ6",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/trailing/307",
+   "base64": "/DAeAAAAAAAA///wAQZ/AAwBCkNVRUkynzEyMyNZXcBCAA==",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "null/trailing/308",
+   "base64": "/DAlAAAAAAAA///wAAAAFAIGQUJDRHh5AQpDVUVJMp8xMjMjTNh73wA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "signal/section/309",
+   "base64": "/DARAAAAAAAA///wAQZ/AB0CD0NVRUkAAAE1f78AACUAAAEKQ1VFSTKfMTIzI5IriAU=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "schedule/None/310",
+   "base64": "/DAgAAAAAAAA///wDwQBAAABNn/fU3JOAAAAAAAAAJj73nY=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/loop/311",
+   "base64": "/DAlAAAAAAAA///wAkAAAQATAxBDVUVJAABlU/EAAAAABQAlGxQA9g==",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "null/command/312",
+   "base64": "/DAbAAAAAAAA///wAAAACgAIQ1VFSQAAATgkb3zu",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/table/313",
+   "base64": "/TAyAAAAAAAA///wDwQBAAABOX/fU3JOAAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJXdjn+Y=",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "null/table/314",
+   "base64": "/TAbAAAAAAAA///wAAAACgAIQ1VFSQAAATrN/uTK",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/stuffing/315",
+   "base64": "/DA5AAAAAAAA///wFAUAAAE7f+/+AA27oP4AOE4QAAAAAAASAxBDVUVJAABlU/EAAAAABQAl//9kI3rE",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/loop/316",
+   "base64": "/DApAAAAAAAA///wAgMAAQAaAhRDVUVJAAABPH//AAAAAAAAAFoAAJl6ru0=",
+   "rules": [
+    "SC011",
+    "SC012",
+    "SC014"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "schedule/legacy/317",
+   "base64": "/DAgAAAAAAAA/////wQBAAABPX/fU3JOAAAAAAAAAKUC7AQ=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/loop/318",
+   "base64": "/DAoAAAAAAAA///wBQb+AA27oAATAxBDVUVJAABlU/EAAAAABQAltS1hBg==",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "schedule/table/319",
+   "base64": "/TAsAAAAAAAA///wDwQBAAABP3/fU3JOAAAAAAAADAEKQ1VFSTKfMTIzI7tmJeI=",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/command/320",
+   "base64": "/DAoAAAAAAAA///wEAQBAAABQH/fU3JOAAAAAAAACAIGQUJDRHh5jUPINw==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "null/None+cut/321",
+   "base64": "/DAZAAAAAAAA///wAAAACAIGQQ==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "schedule/None/322",
+   "base64": "/DAoAAAAAAAA///wDwQBAAABQn/fU3JOAAAAAAAACAIGQUJDRHh50voeIA==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/None/323",
+   "base64": "/DAjAAAAAAAA///wAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJSmfqBs=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/legacy/324",
+   "base64": "/DARAAAAAAAA/////wAAAEN3X98=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/None/325",
+   "base64": "/DAoAAAAAAAA///wAQZ/ABYBCkNVRUkynzEyMyMACENVRUkAAAFFo9OgPw==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/stuffing/326",
+   "base64": "/DAyAAAAAAAA///wAQZ/AB4DEENVRUkAAGVT8QAAAAAFACUBCkNVRUkynzEyMyP//1Qr+7A=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/stuffing/327",
+   "base64": "/DA4AAAAAAAA///wDwQBAAABR3/fU3JOAAAAAAAAFgIUQ1VFSQAAAUd//wAATkcQAAAQAAD//x4qd+s=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/loop/328",
+   "base64": "/DARAAAAAAAA///wAAAAAHYd07Y=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/None/329",
+   "base64": "/DA/AAAAAAAA///wFAUAAAFJf2/+AA27oP4AkDIQAAAAAAAaAgZBQkNEeHkDEENVRUkAAGVT8QAAAAAFACW5XTh8",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "reserved/command/330",
+   "base64": "/DA1AAAAAAAA///wA0AAAQAiAhRDVUVJAAABSn//AACBFuAAAAcAAAEKQ1VFSTKfMTIzI9czsyA=",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "insert/loop/331",
+   "base64": "/DAxAAAAAAAA///wDwUAAAFLf8/+AA27oAAAAAAAEAIPQ1VFSQAAAUt/vwAAQQAAA9Khug==",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "null/command+cut/332",
+   "base64": "/DAnAAAAAAAA///wAAAAFgI=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/stuffing/333",
+   "base64": "/DAkAAAAAAAA///wB/9DVUVJYWJjAAoACENVRUkAAAFN//+WmXcl",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/None+cut/334",
+   "base64": "/DATAAAAAAAA///wAgEAAQA=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/crc/335",
+   "base64": "/DAxAAAAAAAA///wDwUAAAFPf8/+AA27oAAAAAAAEQIPQ1VFSQAAAU9/vwAAIwAAAAAAAQ==",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "private/section/336",
+   "base64": "/DARAAAAAAAA///wB/9DVUVJYWJjAAoACENVRUkAAAFQc+8lHg==",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/None/337",
+   "base64": "/DAgAAAAAAAA///wDwUAAAFRf8/+AA27oAAAAAAAAEOvbts=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/None/338",
+   "base64": "/DAlAAAAAAAA///wAgEAAQASAxBDVUVJAABlU/EAAAAABQAlgIjIyA==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "schedule/trailing/339",
+   "base64": "/DAgAAAAAAAA///wDwQBAAABU3/fU3JOAAAAAAAAAGR2UbsA",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "reserved/loop/340",
+   "base64": "/DATAAAAAAAA///wAggAAQABF8fxzg==",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "null/table/341",
+   "base64": "/TAlAAAAAAAA///wAAAAFAAIQ1VFSQAAAVUACENVRUkAAAFVLaZ+6w==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/command/342",
+   "base64": "/DAlAAAAAAAA///wEwUAAAFWf+/+AA27oP4ANY7wAAAAAAAA7sK1oQ==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "schedule/table/343",
+   "base64": "/TAqAAAAAAAA///wDwQBAAABV3/fU3JOAAAAAAAACgAIQ1VFSQAAAVcmwG8I",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "signal/loop/344",
+   "base64": "/DAaAAAAAAAA///wAQZ/AAxVBkFCQ0R4eXUomj4=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "schedule/crc/345",
+   "base64": "/DAyAAAAAAAA///wDwQBAAABWX/fU3JOAAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJQAAAAE=",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "reserved/trailing/346",
+   "base64": "/DATAAAAAAAA///wAkAAAQAAVCXoIQA=",
+   "rules": [
+    "SC009",
+    "SC011"
+   ],
+   "problems": [
+    "command_type",
+    "section_length"
+   ]
+  },
+  {
+   "name": "insert/crc/347",
+   "base64": "/DAlAAAAAAAA///wFAUAAAFbf+/+AA27oP4AAAAAAAAAAAAAAAAAAQ==",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "private/table/348",
+   "base64": "/TAYAAAAAAAA///wB/9DVUVJYWJjAAAxKa9v",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "private/None/349",
+   "base64": "/DAgAAAAAAAA///wB/9DVUVJYWJjAAhVBkFCQ0R4eVVTna0=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/trailing/350",
+   "base64": "/DAWAAAAAAAA///wBQb+AA27oAAAChW1dQA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "insert/section/351",
+   "base64": "/DARAAAAAAAA///wDwUAAAFff0/+AA27oAAAAAAAFgAIQ1VFSQAAAV8BCkNVRUkynzEyMyMc2IQR",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/command/352",
+   "base64": "/DAxAAAAAAAA///wFwUAAAFgf+/+AA27oP4AAAAAAAAAAAAMAQpDVUVJMp8xMjMjggi/Rg==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "schedule/trailing/353",
+   "base64": "/DAoAAAAAAAA///wDwQBAAABYX/fU3JOAAAAAAAACFUGQUJDRHh50E3DQwA=",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "null/loop/354",
+   "base64": "/DARAAAAAAAA///wAAAAAHYd07Y=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/None/355",
+   "base64": "/DAgAAAAAAAA///wDwUAAAFjf8/+AA27oAAAAAAAAHjJXA0=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/command/356",
+   "base64": "/DBAAAAAAAAA///wEAQBAAABZH/fU3JOAAAAAAAAIAAIQ1VFSQAAAWQCFENVRUkAAAFkf/8AADxswAAAAAAAkrb+lA==",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "reserved/None/357",
+   "base64": "/DAvAAAAAAAA///wAgIAAQAcAxBDVUVJAABlU/EAAAAABQAlAAhDVUVJAAABZSais20=",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "private/None/358",
+   "base64": "/DA4AAAAAAAA///wB/9DVUVJYWJjACAACENVRUkAAAFmAhRDVUVJAAABZn//AAAAAAAAAAEAANd0P+A=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/table/359",
+   "base64": "/TAqAAAAAAAA///wDwQBAAABZ3/fU3JOAAAAAAAACgAIQ1VFSQAAAWdftaWY",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "reserved/crc/360",
+   "base64": "/DApAAAAAAAA///wAggAAQAWAhRDVUVJAAABaH//AAB6ORAAACkAAAAAAAE=",
+   "rules": [
+    "SC011",
+    "SC013",
+    "SC014"
+   ],
+   "problems": [
+    "command_type",
+    "crc"
+   ]
+  },
+  {
+   "name": "private/table/361",
+   "base64": "/TA0AAAAAAAA///wB/9DVUVJYWJjABwACENVRUkAAAFpAxBDVUVJAABlU/EAAAAABQAl0d1O/Q==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/command/362",
+   "base64": "/DBFAAAAAAAA///wEwUAAAFqf+/+AA27oP4AAAAAAAAAAAAgAAhDVUVJAAABagIUQ1VFSQAAAWp//wAAAAAAAABQAACvXzhG",
+   "rules": [
+    "SC010"
+   ],
+   "problems": [
+    "command_length"
+   ]
+  },
+  {
+   "name": "insert/legacy/363",
+   "base64": "/DAlAAAAAAAA/////wUAAAFrf2/+AA27oP4AkZGgAAAAAAAAEfdowg==",
+   "rules": [
+    "SC015"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/stuffing/364",
+   "base64": "/DAzAAAAAAAA///wDwQBAAABbH/fU3JOAAAAAAAAEQIPQ1VFSQAAAWx/vwAAQAAA///wsHT0",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/None/365",
+   "base64": "/DAkAAAAAAAA///wAQZ/ABIDEENVRUkAAGVT8QAAAAAFACVdRl1C",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/command/366",
+   "base64": "/DArAAAAAAAA///wAwEAAQAYAQpDVUVJMp8xMjMjAQpDVUVJMp8xMjMjAch3pA==",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "insert/stuffing/367",
+   "base64": "/DAqAAAAAAAA///wDwUAAAFvf0/+AA27oAAAAAAACAIGQUJDRHh5//9sn+ik",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/table/368",
+   "base64": "/TASAAAAAAAA///wAQZ/AABBe7CF",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "reserved/None/369",
+   "base64": "/DArAAAAAAAA///wAkAAAQAYAQpDVUVJMp8xMjMjAQpDVUVJMp8xMjMjLwwA/A==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "null/table/370",
+   "base64": "/TAZAAAAAAAA///wAAAACFUGQUJDRHh52vTPhg==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "reserved/loop/371",
+   "base64": "/DATAAAAAAAA///wAggAAQAEAAKapQ==",
+   "rules": [
+    "SC011",
+    "SC012"
+   ],
+   "problems": [
+    "command_type",
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "private/crc/372",
+   "base64": "/DAYAAAAAAAA///wB/9DVUVJYWJjAAAAAAAB",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "reserved/None/373",
+   "base64": "/DATAAAAAAAA///wAgEAAQAAG+KM8g==",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "schedule/legacy/374",
+   "base64": "/DAgAAAAAAAA/////wQBAAABdn/fU3JOAAAAAAAAABHn0Zc=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/stuffing/375",
+   "base64": "/DAzAAAAAAAA///wAggAAQAeAxBDVUVJAABlU/EAAAAABQAlAQpDVUVJMp8xMjMj//+btLpy",
+   "rules": [
+    "SC011"
+   ],
+   "problems": [
+    "command_type"
+   ]
+  },
+  {
+   "name": "insert/trailing/376",
+   "base64": "/DAvAAAAAAAA///wFAUAAAF4f+/+AA27oP4AAAAAAAAAAAAKAAhDVUVJAAABeAPXQVEA",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length"
+   ]
+  },
+  {
+   "name": "insert/None/377",
+   "base64": "/DAyAAAAAAAA///wDwUAAAF5f8/+AA27oAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJR+mG3E=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/stuffing/378",
+   "base64": "/DAYAAAAAAAA///wBQb+AA27oAAA//+YDbov",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/stuffing/379",
+   "base64": "/DA9AAAAAAAA///wFAUAAAF7f+/+AA27oP4AAAAAAAAAAAAWAhRDVUVJAAABe3//AAAAAAAAADYAAP//oZZPRA==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "insert/section/380",
+   "base64": "/DARAAAAAAAA///wFAUAAAF8f+/+AA27oP4ABX5AAAAAAAAKAAhDVUVJAAABfE3nCb8=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/None/381",
+   "base64": "/DAYAAAAAAAA///wB/9DVUVJYWJjAAA3ZYa/",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "null/legacy/382",
+   "base64": "/DAzAAAAAAAA/////wAAIgEKQ1VFSTKfMTIzIwIUQ1VFSQAAAX5//wAAAAAAAAAOAAA9uMa4",
+   "rules": [
+    "SC014"
+   ],
+   "problems": []
+  },
+  {
+   "name": "schedule/loop/383",
+   "base64": "/DAgAAAAAAAA///wDwQBAAABf3/fU3JOAAAAAAAABOqTJIQ=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "signal/None/384",
+   "base64": "/DAoAAAAAAAA///wAQZ/ABYCFENVRUkAAAGAf/8AAAAAAAAAMwAAVJ2gzw==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "signal/crc/385",
+   "base64": "/DAoAAAAAAAA///wBQb+AA27oAASAxBDVUVJAABlU/EAAAAABQAlAAAAAQ==",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "null/None/386",
+   "base64": "/DAnAAAAAAAA///wAAAAFgAIQ1VFSQAAAYIBCkNVRUkynzEyMyPnfkAf",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "reserved/crc/387",
+   "base64": "/DAlAAAAAAAA///wAgEAAQASAxBDVUVJAABlU/EAAAAABQAlAAAAAQ==",
+   "rules": [
+    "SC011",
+    "SC013"
+   ],
+   "problems": [
+    "command_type",
+    "crc"
+   ]
+  },
+  {
+   "name": "schedule/table/388",
+   "base64": "/TAoAAAAAAAA///wDwQBAAABhH/fU3JOAAAAAAAACAIGQUJDRHh5DtPRWg==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "signal/legacy+cut/389",
+   "base64": "/DAeAAAAAAAA/////wb+",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/command/390",
+   "base64": "/DApAAAAAAAA///wCv9DVUVJYWJjABECD0NVRUkAAAGGf78AACIAAEvjqsY=",
+   "rules": [
+    "SC012"
+   ],
+   "problems": [
+    "descriptor_loop"
+   ]
+  },
+  {
+   "name": "schedule/crc/391",
+   "base64": "/DAyAAAAAAAA///wDwQBAAABh3/fU3JOAAAAAAAAEgMQQ1VFSQAAZVPxAAAAAAUAJQAAAAE=",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "insert/crc/392",
+   "base64": "/DA7AAAAAAAA///wFAUAAAGIf+/+AA27oP4AAAAAAAAAAAAWAhRDVUVJAAABiH//AAAAAAAAAEUAAAAAAAE=",
+   "rules": [
+    "SC013"
+   ],
+   "problems": [
+    "crc"
+   ]
+  },
+  {
+   "name": "reserved/loop+cut/393",
+   "base64": "/DATAAAAAAAA///wAg==",
+   "rules": [
+    "SC009"
+   ],
+   "problems": [
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "private/legacy/394",
+   "base64": "/DAYAAAAAAAA//////9DVUVJYWJjAACvHkch",
+   "rules": [],
+   "problems": [
+    "undecodable"
+   ]
+  },
+  {
+   "name": "null/stuffing/395",
+   "base64": "/DATAAAAAAAA///wAAAAAP//mi85dQ==",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/None/396",
+   "base64": "/DAsAAAAAAAA///wDwQBAAABjH/fU3JOAAAAAAAADAEKQ1VFSTKfMTIzI0XiQM4=",
+   "rules": [],
+   "problems": []
+  },
+  {
+   "name": "schedule/section/397",
+   "base64": "/DARAAAAAAAA///wDwQBAAABjX/fU3JOAAAAAAAAADvu5ik=",
+   "rules": [
+    "SC009",
+    "SC013"
+   ],
+   "problems": [
+    "crc",
+    "section_length",
+    "truncated"
+   ]
+  },
+  {
+   "name": "insert/table/398",
+   "base64": "/TBDAAAAAAAA///wDwUAAAGOf0/+AA27oAAAAAAAIwIPQ1VFSQAAAY5/vwAAEwAAAxBDVUVJAABlU/EAAAAABQAlsWNStg==",
+   "rules": [
+    "SC008"
+   ],
+   "problems": []
+  },
+  {
+   "name": "insert/None+cut/399",
+   "base64": "/DAq",
+   "rules": [],
+   "problems": [
+    "truncated"
+   ]
+  }
+ ]
+}

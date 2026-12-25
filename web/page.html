@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Break Lens: DASH ad-break check</title>
+<meta name="description" content="Paste a DASH manifest and see what will break at the ad breaks, why, and how to fix it.">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header class="band">
+  <p class="brand"><a href="https://openctv.org">OpenCTV</a></p>
+  <h1>Ad Break Lens</h1>
+  <p class="lead">Paste a DASH manifest<span class="by-address"> or its URL</span>. See what will break where ads and content meet, and how to fix it.</p>
+  <form id="form">
+    <label for="input">Manifest text<span class="by-address"> or URL</span>. You can also drop an .mpd file here.</label>
+    <textarea id="input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://example.com/stream.mpd, or <MPD ...>"></textarea>
+    <details id="compare">
+      <summary>Live stream? Compare with an earlier version</summary>
+      <label for="older">The same manifest, saved a few seconds or minutes earlier</label>
+      <textarea id="older" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </details>
+    <div class="row">
+      <button type="submit" id="go">Check</button>
+      <label class="file" for="file">Open a file</label>
+      <input type="file" id="file" accept=".mpd,.xml,application/dash+xml">
+      <label class="pick" for="example">or try an example</label>
+      <select id="example"></select>
+    </div>
+    <p class="privacy">The check runs in your browser. Your manifest is not sent to us.</p>
+  </form>
+</header>
+<main>
+  <section class="band" id="result" aria-live="polite" tabindex="-1"></section>
+  <section class="band more">
+    <div>
+      <h2>Run it from the command line</h2>
+      <p>Use it for streams that browsers cannot reach, and in CI. It needs Node.js 18 or later and installs nothing else.</p>
+      <pre tabindex="0"><code id="command">npx github:OpenCTV/adbreaklens https://example.com/stream.mpd</code></pre>
+      <p>It exits with 1 when it finds a problem that breaks the stream. Add <code>--refresh</code> to compare two updates of a live manifest.</p>
+    </div>
+    <div>
+      <h2>What the levels mean</h2>
+      <dl>
+        <dt><span class="tag broken">Broken</span></dt><dd>The stream contradicts itself. Some players will stall, skip or fail.</dd>
+        <dt><span class="tag risky">Risky</span></dt><dd>Known to fail on some players or ad services, even where DASH allows it.</dd>
+        <dt><span class="tag note">Note</span></dt><dd>Common and often fine. Useful to know when you debug.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>What it checks</h2>
+      <p>Mistakes that are written in the manifest where ads and content meet. Timing of Periods and segments. Links between Periods, and whether content comes back after the ad. Tracks, codecs and encryption that change at the ad. Segment addresses. SCTE-35 cues in the manifest. Changes between two versions of a live manifest. If it can open media files: whether they load, start on a keyframe and match the manifest.</p>
+    </div>
+    <div>
+      <h2>What it cannot tell you</h2>
+      <p><b>Finding nothing does not mean that the stream is fine.</b> The checker misses faults that it has no rule for. Bugs in a player do not show in a manifest. It does not play the stream, read cues inside media files, or test ad decisions, tracking or DRM licenses. Play the ad breaks on your own players too.</p>
+    </div>
+  </section>
+</main>
+<footer class="band">
+  <p>By <a href="https://openctv.org">OpenCTV</a>. The documented cases come from public bug reports, vendor documentation and standards work. This is not a full conformance check. For that, use <a href="https://tobbee.github.io/dashcheck/">dashcheck</a>.</p>
+</footer>
+<script type="module">
+/*SCRIPT*/
+</script>
+</body>
+</html>

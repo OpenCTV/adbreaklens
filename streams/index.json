@@ -1,0 +1,63 @@
+[
+  {
+    "name": "missing-offset",
+    "rule": "offset-mismatch",
+    "what": "Content that resumes after the ad has no presentationTimeOffset."
+  },
+  {
+    "name": "offset-in-seconds",
+    "rule": "offset-mismatch",
+    "what": "presentationTimeOffset is written in seconds instead of timescale units."
+  },
+  {
+    "name": "content-ends-early",
+    "rule": "media-ends-early",
+    "what": "The last content segment before the ad is missing."
+  },
+  {
+    "name": "period-gap",
+    "rule": "period-gap",
+    "what": "Content returns 2 seconds after the ad ends."
+  },
+  {
+    "name": "extra-segment",
+    "rule": "segments-outside-period",
+    "what": "The content before the ad lists one segment too many."
+  },
+  {
+    "name": "silent-ad",
+    "rule": "missing-audio-or-video",
+    "what": "The ad has no audio track."
+  },
+  {
+    "name": "codec-change",
+    "rule": "codec-change",
+    "what": "The ad is VP9 and the content is H.264."
+  },
+  {
+    "name": "number-without-offset",
+    "rule": "segment-time-mismatch",
+    "what": "Resumed content starts at segment 6 with no presentationTimeOffset, using $Number$ and @duration."
+  },
+  {
+    "name": "damaged-cue",
+    "rule": "scte35-unreadable",
+    "what": "One bit of the SCTE-35 cue was changed."
+  },
+  {
+    "name": "cue-without-timescale",
+    "rule": "event-outside-period",
+    "what": "The cue is 1 second into the ad, but its EventStream has no timescale."
+  },
+  {
+    "name": "cue-length",
+    "rule": "break-length-mismatch",
+    "what": "The cue announces a 30 second break, but content returns after 4."
+  },
+  {
+    "name": "reused-period-id",
+    "rule": "update-moved-period",
+    "what": "A live update gives a second ad break the id of the first one. Two manifests to compare, not to play.",
+    "compareWith": "older.mpd"
+  }
+]
