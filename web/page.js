@@ -1,5 +1,5 @@
 import { isAbsolute } from '../src/mpd.js';
-import { headline, caveat, groups, alsoShown, evidence, formatMarkdown, clock, plural } from '../src/report.js';
+import { headline, caveat, overview, place, groups, alsoShown, evidence, formatMarkdown, clock, plural } from '../src/report.js';
 import { decodeText } from '../src/text.js';
 import { command } from './command.js';
 import { reportLink } from './load.js';
@@ -72,7 +72,8 @@ function finding(group, lines) {
       el('h3', {}, group.title),
       group.findings.slice(0, MAX_SHOWN).map((f) => el('div', { class: 'case' },
         el('p', {}, f.message),
-        f.line && lines[f.line - 1] !== undefined ? el('pre', { tabindex: '0' }, el('code', {}, `${f.line}: ${lines[f.line - 1].trim().slice(0, 300)}`)) : '',
+        f.file ? el('p', { class: 'why' }, `In ${place(f)}.`) : '',
+        !f.file && f.line && lines[f.line - 1] !== undefined ? el('pre', { tabindex: '0' }, el('code', {}, `${f.line}: ${lines[f.line - 1].trim().slice(0, 300)}`)) : '',
         el('p', { class: 'fix' }, el('b', {}, 'Fix: '), f.fix),
         alsoShown(f).map((a) => el('p', { class: 'fix' }, el('b', {}, 'Also '), a)))),
       group.findings.length > MAX_SHOWN ? el('p', {}, `${group.findings.length - MAX_SHOWN} more like this. The copied report and the command line have the full count.`) : '',
@@ -103,9 +104,9 @@ function show(report, { text, address }, sample) {
     sample ? el('p', { class: 'sample' }, `Example: ${sample}`) : '',
     el('h2', { class: 'verdict' }, headline(report)),
     el('p', { class: 'facts' }, caveat(report)),
-    el('p', { class: 'facts' }, `${report.live ? 'Live' : 'On demand'}, ${plural(report.periods.length, 'Period')}, ${report.filesOpened ? `${plural(report.filesOpened, 'media file')} opened` : 'manifest only'}.`),
+    el('p', { class: 'facts' }, `${overview(report)}${report.format !== 'dash' ? '' : report.filesOpened ? `, ${plural(report.filesOpened, 'media file')} opened` : ', manifest only'}.`),
     report.notes.map((n) => el('p', { class: 'facts' }, n)),
-    timeline(report),
+    report.periods.length ? timeline(report) : '',
     report.findings.length ? el('div', { class: 'findings' }, groups(report).map((g) => finding(g, lines))) : '',
     el('div', { class: 'after' },
       el('h3', {}, 'Not checked'),
@@ -165,7 +166,7 @@ async function useFile(file) {
 
 if (!OPEN_ADDRESSES) {
   for (const node of document.querySelectorAll('.by-address')) node.remove();
-  $('input').placeholder = '<MPD ...>';
+  $('input').placeholder = '<MPD ...> or #EXTM3U';
 }
 $('example').append(el('option', { value: '' }, 'Choose one'), ...EXAMPLES.map((x, i) => el('option', { value: i }, x.name)));
 $('example').addEventListener('change', (e) => e.target.value !== '' && useExample(EXAMPLES[e.target.value]));

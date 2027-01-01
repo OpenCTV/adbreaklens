@@ -2,6 +2,7 @@
 
 import { startOf } from './mpd.js';
 import { checkSignaling, compareIds } from './signaling.js';
+import { checkCues, compareFormats, compareLimits, compareTrackFormat } from './cues.js';
 import { checkJoins } from './joins.js';
 import { checkStructure } from './structure.js';
 import { redactUrl, short } from './text.js';
@@ -587,7 +588,7 @@ function readBinary(text) {
   return bytes ? parseScte35(bytes) : { error: text ? 'it is not valid base64' : 'it is empty' };
 }
 
-const CUE_PROBLEMS = {
+export const CUE_PROBLEMS = {
   length: ['cue-length-fields', 'broken', 'Copy the cue unchanged from the encoder, or fix the step that builds it. Recompute its CRC-32 afterwards.'],
   reserved: ['cue-reserved-value', 'risky', 'Use a value that SCTE 35 defines, such as splice_insert, or time_signal with segmentation type 0x34 or 0x35.'],
   'return-duration': ['cue-return-duration', 'note', 'Leave the break duration out of cues that return to the network.'],
@@ -620,7 +621,7 @@ function checkCue(mpd, period, event, name, here, ctx) {
 const mainVideos = new WeakMap();
 
 /** Segments of the first video track. Looked up once, because many cues can ask. */
-function mainVideo(p) {
+export function mainVideo(p) {
   if (!mainVideos.has(p)) mainVideos.set(p, p.tracks.find((t) => t.type === 'video' && t.reps.length)?.reps[0].segments);
   return mainVideos.get(p);
 }
@@ -782,6 +783,7 @@ export function checkManifest(mpd, add, now) {
   checkSteering(mpd, ctx);
   checkSignaling(mpd, ctx);
   checkJoins(mpd, ctx);
+  checkCues(mpd, ctx);
 }
 
 /** End of the newest listed segment. */
@@ -856,6 +858,7 @@ export function compareManifests(older, newer, add) {
   checkRemoved(older, newer, add);
   checkTakenOver(older, newer, add);
   compareIds(older, newer, add);
+  compareLimits(older, newer, add);
   const budget = { left: MAX_COMPARED };
   const before = new Map(older.periods.filter((p) => p.id !== undefined).map((p) => [p.id, p]));
   for (const p of newer.periods) {
@@ -869,12 +872,14 @@ export function compareManifests(older, newer, add) {
     // The tracks of a remote Period are in another file.
     if (old.remote || p.remote) continue;
     compareEvents(old, p, add);
+    compareFormats(old, p, here, add);
     if (!compareTracks(old, p, add)) continue;
     p.tracks.forEach((track, i) => {
       const [a, b] = [old.tracks[i].reps[0]?.segments, track.reps[0]?.segments];
       if (!a || !b) return;
       const at = { ...here, track: track.type, line: b.line };
       if (!compareRenditions(old.tracks[i], track, at, p.label, add)) return;
+      compareTrackFormat(old.tracks[i], track, at, p.label, add);
       if (a.pto / a.timescale !== b.pto / b.timescale) {
         // By more than this, the picture jumps to another place in the stream.
         const shift = Math.abs(b.pto / b.timescale - a.pto / a.timescale);

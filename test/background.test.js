@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runInBackground } from '../web/background.js';
 
-const job = { input: '#EXTM3U', older: '', secure: false };
+const job = { input: 'hello', older: '', secure: false };
 class Fake {
   constructor() { Fake.last = this; }
   postMessage() { this.act?.(); }
@@ -18,5 +18,5 @@ test('a worker that stops answering is stopped', async () => {
 test('without workers the check still runs', async () => {
   class Refused { constructor() { throw new Error('policy'); } }
   class FailsLater extends Fake { act() { setTimeout(() => this.onerror({}), 1); } }
-  for (const WorkerClass of [Refused, FailsLater]) assert.match((await runInBackground(job, '', { WorkerClass })).error.message, /HLS/);
+  for (const WorkerClass of [Refused, FailsLater]) assert.match((await runInBackground(job, '', { WorkerClass })).error.message, /does not look like/);
 });

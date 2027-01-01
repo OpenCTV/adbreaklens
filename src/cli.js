@@ -1,18 +1,18 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { check, parseMpd, updateUrl, InputError, RULES, LEVELS, CATALOG } from './index.js';
+import { check, parseMpd, updateUrl, InputError, isPlaylist, RULES, LEVELS, CATALOG } from './index.js';
 import { formatText, formatMarkdown } from './report.js';
 import { makeLoad, readInput, readPath } from './node-load.js';
 import { decodeText, forJson, forTerminal, redactUrl } from './text.js';
 
-const HELP = `Ad Break Lens: checks the ad breaks in an MPEG-DASH stream
+const HELP = `Ad Break Lens: checks the ad breaks in an MPEG-DASH or HLS stream
 
   adbreaklens <url or file> [options]
 
   --refresh            Live streams: wait for the next manifest and compare the two
   --older <url|file>   Compare with an earlier version of the same manifest
-  --manifest-only      Do not open any media files
+  --manifest-only      Do not open any media files (HLS: they are never opened)
   --header "K: V"      Send a header to the server of the manifest (can be repeated)
   --header-host <host> Send the headers to this host too (can be repeated)
   --allow-private      Let a public manifest open addresses on private networks
@@ -22,7 +22,8 @@ const HELP = `Ad Break Lens: checks the ad breaks in an MPEG-DASH stream
   --rules              List every check
   --help, --version
 
-  Use - to read a manifest from standard input.
+  Reads DASH manifests (.mpd), HLS playlists (.m3u8) and HLS interstitial asset
+  lists (JSON). Use - to read one from standard input.
   Exit codes: 0 nothing found at that level, 1 problems found, 2 could not check.
   Finding nothing does not mean that the stream plays. It misses faults that it
   has no rule for.`;
@@ -90,7 +91,7 @@ async function readUrl(url, load) {
 async function readUpdate({ text, url }, load) {
   // Without a Location, stay on the address that redirects led to: the first
   // one may start a new session.
-  const next = updateUrl(parseMpd(text, url)) ?? url;
+  const next = (isPlaylist(text) ? undefined : updateUrl(parseMpd(text, url))) ?? url;
   if (!/^https?:/i.test(next)) throw new InputError(`The manifest gives an update address that cannot be opened: ${redactUrl(next)}`);
   try {
     return await readUrl(next, load);
@@ -111,10 +112,17 @@ async function readManifest(input, load) {
   }
 }
 
+const clampWait = (s) => Math.min(Math.max(s, 2), MAX_REFRESH_WAIT);
+
 function refreshDelay(text) {
+  if (isPlaylist(text)) {
+    const target = /^#EXT-X-TARGETDURATION:(\d{1,5})/m.exec(text);
+    if (!target) throw new InputError('--refresh needs a media playlist. Give the address of one of the playlists that this one names.');
+    return clampWait(Number(target[1]));
+  }
   const m = /minimumUpdatePeriod="PT(?:(\d+)M)?([\d.]+)?S?"/.exec(text);
   const wanted = m ? Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0) : 5;
-  return Math.min(Math.max(wanted, 2), MAX_REFRESH_WAIT);
+  return clampWait(wanted);
 }
 
 export async function main(argv, out = (s) => process.stdout.write(`${s}\n`), err = (s) => process.stderr.write(`${s}\n`)) {
@@ -144,8 +152,8 @@ export async function main(argv, out = (s) => process.stdout.write(`${s}\n`), er
       older = current.text;
       current = await readUpdate(current, load);
     }
-    const report = await check({ ...current, older, load: opts.manifestOnly ? undefined : load });
-    if (opts.json) out(forJson(JSON.stringify({ ...report, rules: Object.fromEntries([...new Set(report.findings.map((f) => f.rule))].map((id) => [id, { ...RULES[id], rows: RULES[id].rows.map((row) => ({ id: row, ...CATALOG[row] })) }])) }, null, 2)));
+    const report = await check({ ...current, older, load: opts.manifestOnly && !isPlaylist(current.text) ? undefined : load });
+    if (opts.json) out(forJson(JSON.stringify({ ...report, rules: Object.fromEntries([...new Set(report.findings.map((f) => f.rule))].map((id) => [id, { ...RULES[id], rows: (report.format === 'dash' ? RULES[id].rows : []).map((row) => ({ id: row, ...CATALOG[row] })) }])) }, null, 2)));
     else if (opts.markdown) out(formatMarkdown(report));
     else out(formatText(report, process.stdout.isTTY && !process.env.NO_COLOR));
     if (withheld.size) err(forTerminal(`Your --header was not sent to ${[...withheld].join(', ')}. If a host needs it, add --header-host with its name.`));

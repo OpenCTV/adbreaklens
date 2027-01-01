@@ -33,6 +33,8 @@ These three do not change the picture. They break what listens to the cue:
 
 `reused-period-id` is for comparing, not for playing. `older.mpd` is a live manifest, and `correct.mpd` and `broken.mpd` are two versions of its next update.
 
+The HLS streams are in [`hls/`](hls/).
+
 `index.json` lists every stream with the check that should find it. `node scripts/make-streams.js` rebuilds everything.
 
 The streams are by Prashant Chaudhary, OpenCTV, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

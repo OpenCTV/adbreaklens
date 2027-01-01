@@ -44,7 +44,7 @@ const date = (s) => {
   return Number.isNaN(ms) ? undefined : ms / 1000;
 };
 
-function resolveUrl(ref, base) {
+export function resolveUrl(ref, base) {
   if (ref === undefined) return base;
   ref = ref.slice(0, MAX_URL);
   try {
@@ -363,10 +363,10 @@ function buildEvents(period) {
 
 function rejectOtherFormats(text) {
   const head = text.replace(/^\uFEFF/, '').trimStart().slice(0, 300);
-  if (!head) throw new InputError('There is nothing to check. Paste the full text of a DASH manifest (.mpd).');
-  if (head.startsWith('#EXTM3U')) throw new InputError('This is an HLS playlist. This tool reads MPEG-DASH manifests (.mpd) only.');
+  if (!head) throw new InputError('There is nothing to check. Paste the full text of a DASH manifest (.mpd) or an HLS playlist (.m3u8).');
+  if (head.startsWith('#EXTM3U')) throw new InputError('This is an HLS playlist, not a DASH manifest.');
   if (/^<!doctype html|^<html/i.test(head)) throw new InputError('This is a web page, not a manifest. The URL may need a login or a session token.');
-  if (!head.startsWith('<')) throw new InputError('This does not look like a DASH manifest. It should be XML with an <MPD> element.');
+  if (!head.startsWith('<')) throw new InputError('This does not look like a DASH manifest or an HLS playlist. The first is XML with an <MPD> element, the second starts with #EXTM3U.');
 }
 
 /** Where a live manifest says to ask for its next version, if it does. */

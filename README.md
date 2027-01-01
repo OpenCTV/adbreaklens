@@ -1,8 +1,10 @@
 # Ad Break Lens
 
-Checks the ad breaks in an MPEG-DASH stream. Give it a manifest and it tells you what will break where ads and content meet, which line causes it, and how to fix it.
+Checks the ad breaks in an MPEG-DASH or HLS stream. Give it a manifest or playlist and it tells you what will break where ads and content meet, which line causes it, and how to fix it.
 
-A manifest can be valid DASH and still stall at the ad. This tool looks for mistakes that are written in the manifest at that boundary: time offsets, holes, missing tracks, codec and encryption changes, SCTE-35 cues, and live updates that move a Period. Bugs in a player, and most faults inside the media files, do not show in a manifest, so it cannot find those. Checks link to public bug reports where the failure has been seen, or name the clause of the public specification they follow. HLS is not covered yet.
+A manifest can be valid DASH and still stall at the ad. For DASH, this tool looks for mistakes that are written in the manifest at that boundary: time offsets, holes, missing tracks, codec and encryption changes, SCTE-35 cues, and live updates that move a Period. Bugs in a player, and most faults inside the media files, do not show in a manifest, so it cannot find those. Checks link to public bug reports where the failure has been seen, or name the clause of the public specification they follow.
+
+For HLS, it reads the playlist only. It checks how breaks are written: `EXT-X-DATERANGE`, SCTE-35 cues, interstitials and their asset lists, and the older `EXT-X-CUE-OUT` tags. It also checks how the playlist lists segments around ads: discontinuities, sequence numbers, keys, init sections and dates. Given a multivariant playlist, it also compares the breaks in the playlists it names.
 
 ## Use it
 
@@ -13,6 +15,7 @@ A manifest can be valid DASH and still stall at the ad. This tool looks for mist
 ```sh
 npx github:OpenCTV/adbreaklens https://example.com/stream.mpd
 npx github:OpenCTV/adbreaklens manifest.mpd
+npx github:OpenCTV/adbreaklens https://example.com/main.m3u8
 ```
 
 ```
@@ -28,7 +31,7 @@ BROKEN  Media does not start where its Period starts  [offset-mismatch]
 
 `A > B > A` shows which Periods come from the same source. The `B` is probably the ad.
 
-**Live streams.** Some faults only show when the manifest updates. This waits for the next version and compares the two:
+**Live streams.** Some faults only show when the manifest updates. This waits for the next version and compares the two. For HLS, give it a media playlist, not the multivariant one:
 
 ```sh
 npx github:OpenCTV/adbreaklens https://example.com/live.mpd --refresh
@@ -56,7 +59,7 @@ Run `--help` for all options and `--rules` for all checks.
 | Level | Meaning |
 |---|---|
 | Broken | The stream contradicts itself. Some players will stall, skip or fail. |
-| Risky | Known to fail on some players or ad services, even where DASH allows it. |
+| Risky | Known to fail on some players or ad services, even where the specification allows it. |
 | Note | Common and often fine. Useful to know when you debug. |
 
 ## What it checks
@@ -81,6 +84,7 @@ Run `--help` for all options and `--rules` for all checks.
 - It opens only the lowest-bitrate video and audio: every segment of Periods up to 60 seconds, and the first and last segment of longer ones. It stops after 200 files.
 - It reads SCTE-35 cues in the manifest, not cues inside the media files.
 - It compares the length of a break with the cue only when the manifest writes down when the break starts and ends. It does not add up durations to work that out.
+- It opens no HLS media, so it does not know whether the segments match the playlist. It does not request asset lists (`X-ASSET-LIST`) either, because that can count as an ad request. Save one as a file and check that.
 - It does not fetch XLink Periods or the ads that Alternative MPD events point at.
 - A web page can only open streams whose server allows it (CORS). Paste the manifest text, or use the command line. On an https page, http addresses are opened as https, and the report says so.
 - When you compare two versions of a live manifest yourself, it can only tell that they come from different ad sessions if their `availabilityStartTime` differs. Some ad services use the same one in every session.
@@ -93,12 +97,13 @@ A manifest decides which addresses the checker opens, so the command limits what
 
 - Only a manifest that is itself a local file can open local files.
 - A manifest from a public server cannot open addresses on private networks. `--allow-private` turns this off. The name is looked up before the request, so a DNS server that changes its answer in between can get past this check.
+- An HLS playlist can make it open up to 40 other playlists, and nothing else.
 - It reads at most 16 MB of manifest, 64 MB per media file, and 200 files.
 - Reports leave out queries, logins and the parts of a path that look like tokens. A token in another form can still appear, so look before you share one.
 
 ## Test streams
 
-[`streams/`](streams/) holds 12 small synthetic streams. Each has a correct and a broken version that differ by one fault. Use them to test a player, a packager or another checker.
+[`streams/`](streams/) holds 12 small synthetic DASH streams, and [`streams/hls/`](streams/hls/) holds 12 for HLS. Each has a correct and a broken version that differ by one fault. Use them to test a player, a packager or another checker.
 
 ## Work on it
 

@@ -56,6 +56,8 @@ export const SEGMENTATION_TYPES = {
   0x30: 'Provider ad start', 0x31: 'Provider ad end', 0x32: 'Distributor ad start', 0x33: 'Distributor ad end',
   0x34: 'Provider placement opportunity start', 0x35: 'Provider placement opportunity end',
   0x36: 'Distributor placement opportunity start', 0x37: 'Distributor placement opportunity end',
+  0x3c: 'Provider promotion start', 0x3d: 'Provider promotion end', 0x3e: 'Distributor promotion start', 0x3f: 'Distributor promotion end',
+  0x44: 'Provider ad block start', 0x45: 'Provider ad block end', 0x46: 'Distributor ad block start', 0x47: 'Distributor ad block end',
   0x40: 'Unscheduled event start', 0x41: 'Unscheduled event end', 0x50: 'Network start', 0x51: 'Network end',
 };
 

@@ -1,7 +1,7 @@
 {
   "name": "adbreaklens",
-  "version": "0.1.1",
-  "description": "Checks the ad breaks in an MPEG-DASH stream: timing, gaps, tracks, encryption and SCTE-35 cues at every Period boundary.",
+  "version": "0.2.0",
+  "description": "Checks the ad breaks in HLS and MPEG-DASH streams: timing, gaps, tracks, encryption, interstitials and SCTE-35 cues.",
   "type": "module",
   "bin": {
     "adbreaklens": "bin/adbreaklens.js"
@@ -22,7 +22,7 @@
   "scripts": {
     "test": "node --test",
     "page": "node scripts/build-page.js",
-    "streams": "node scripts/make-streams.js"
+    "streams": "node scripts/make-streams.js && node scripts/make-hls-streams.js"
   },
   "license": "Apache-2.0",
   "author": "Prashant Chaudhary, OpenCTV",

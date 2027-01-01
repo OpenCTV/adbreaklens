@@ -198,6 +198,28 @@ test('tokens stay out of every report format', async () => {
   assert.equal(redactUrl('https://a.example/s/0f8fad5b-d9cb-469f-a165-70867728950e/1.m4s;jsessionid=9?x#y'), 'https://a.example/s/0f8fad.../1.m4s;...?...');
   assert.equal(redactUrl('ad/1.m4s?x=1'), 'ad/1.m4s?...');
   assert.equal(redactUrl('https://a.example/1.m4s%3Ftoken%3DSECRET'), 'https://a.example/1.m4s%3F...');
+  assert.equal(redactUrl('https://a.example/v.ism/QualityLevels(128000)/Fragments(audio=0)'), 'https://a.example/v.ism/QualityLevels(128000)/Fragments(audio=0)');
+});
+
+// An access list inside the token has slashes of its own, so the token spans several path segments.
+for (const acl of ['/*', '/live/*', '/a/*!/b/*', '%2f*', '/v/a+b,c$']) {
+  test(`a token with the access list ${acl} stays out of the report`, async () => {
+    const token = `hdnts=exp=1999999999~acl=${acl}~hmac=SECRET`;
+    assert.doesNotMatch(redactUrl(`https://cdn.example/${token}/v/1.m4s`), /SECRET/);
+    assert.match(redactUrl(`https://cdn.example/${token}/v/1.m4s`), /\/v\/1\.m4s$/);
+    const text = single('timescale="1" duration="5" media="$Number$.m4s">', { base: `https://cdn.example/${token}/` });
+    const report = await run(text, { url: `https://x.example/${token}/m.mpd`, load: async () => ({ status: 403, bytes: new Uint8Array() }) });
+    assert.equal(report.findings[0].rule, 'segment-missing');
+    for (const s of [formatText(report), formatMarkdown(report), JSON.stringify(report)]) assert.doesNotMatch(s, /SECRET/);
+  });
+}
+
+test('a token in a remote Period address stays out of the report', async () => {
+  const token = 'hdnts=exp=1999999999~acl=/*~hmac=SECRET';
+  const text = single('timescale="1" duration="5" media="$Number$.m4s">').replace('<Period', `<Period xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ads.example/${token}/p.xml"`);
+  const report = await run(text);
+  assert.ok(report.findings.some((f) => f.rule === 'remote-period'));
+  assert.doesNotMatch(JSON.stringify(report), /SECRET/);
 });
 
 test('exit code 2 means the check did not run', async (t) => {

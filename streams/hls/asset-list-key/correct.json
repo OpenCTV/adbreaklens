@@ -1,0 +1,8 @@
+{
+  "ASSETS": [
+    {
+      "URI": "http://localhost:8080/hls/ad/main.m3u8",
+      "DURATION": 4
+    }
+  ]
+}

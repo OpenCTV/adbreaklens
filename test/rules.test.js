@@ -155,7 +155,7 @@ test('a break without a length needs an end cue once content is back', async () 
     assert.deepEqual(await rules(vod(before(), ad({}, cue(open)))), [], `${name}, still running`);
   }
   assert.deepEqual(await rules(breaks(segmentation(7, 0x34), segmentation(7, 0x31))), never, 'the end of something else');
-  assert.deepEqual(await rules(vod(before(cue(segmentation(7, 0x34)).replace('presentationTime="0"', 'presentationTime="10"')), ad(), after())), never, 'cue at the end of the content');
+  assert.deepEqual(await rules(vod(before(cue(segmentation(7, 0x34)).replace('presentationTime="0"', 'presentationTime="10"')), ad(), after())), [...never, 'cue-away-from-ads'], 'cue at the end of the content');
 });
 
 test('break length: end cues and content from another address', async () => {
@@ -209,7 +209,7 @@ test('updates: a new Period over time that was already published', async () => {
 });
 
 test('input that is not a DASH manifest gets a clear message', async () => {
-  for (const [input, message] of [['', /nothing to check/], ['#EXTM3U\n', /HLS/], ['<!DOCTYPE html>', /web page/], ['hello', /does not look like/], ['<a/>', /<a>, not <MPD>/], ['<MPD><Period></MPD>', /line 1/], ['<MPD/>', /no Period/]]) {
+  for (const [input, message] of [['', /nothing to check/], ['<!DOCTYPE html>', /web page/], ['hello', /does not look like/], ['<a/>', /<a>, not <MPD>/], ['<MPD><Period></MPD>', /line 1/], ['<MPD/>', /no Period/]]) {
     await assert.rejects(check({ text: input }), (e) => e instanceof InputError && message.test(e.message));
   }
 });

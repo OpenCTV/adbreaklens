@@ -24,3 +24,14 @@ for (const { name, rule, compareWith } of JSON.parse(text('index.json'))) {
     assert.equal(new Set(found).size, 1, `one fault should give one kind of finding, got ${found}`);
   });
 }
+
+for (const { name, rule, check: type = 'm3u8', compareWith } of JSON.parse(text('hls/index.json'))) {
+  const older = compareWith && text(`hls/${name}/${compareWith}`);
+  const report = (version) => check({ text: text(`hls/${name}/${version}.${type}`), url: stream(`hls/${name}/${version}.${type}`).href, older, load });
+  test(`HLS ${name}: the correct one has no findings, and the broken one gives ${rule}`, async () => {
+    assert.deepEqual(rulesOf(await report('correct')), []);
+    const broken = await report('broken');
+    assert.deepEqual([...new Set(rulesOf(broken))], [rule]);
+    assert.doesNotMatch(broken.notChecked.join(), /could not be read/);
+  });
+}

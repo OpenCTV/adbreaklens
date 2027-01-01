@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseMpd } from '../src/mpd.js';
-import { crc32 } from '../src/scte35.js';
+import { spliceInsert } from './splice-insert.js';
 
 const root = fileURLToPath(new URL('../streams/', import.meta.url));
 const FONT = process.env.FONT ?? '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
@@ -101,26 +101,6 @@ function manifest(media, periods, live) {
 ${periods.map((p) => period(media, p)).join('\n')}
 </MPD>
 `;
-}
-
-/** splice_insert, out of network, with a break duration. */
-function spliceInsert(seconds) {
-  const bits = [];
-  const put = (value, n) => {
-    for (let i = n - 1; i >= 0; i--) bits.push(Math.floor(value / 2 ** i) % 2);
-  };
-  put(0xfc, 8); put(0, 1); put(0, 1); put(3, 2); put(37, 12); put(0, 8); put(0, 1); put(0, 6); put(0, 33); put(0, 8); put(0xfff, 12);
-  put(20, 12); put(5, 8);
-  put(1, 32); put(0, 1); put(0x7f, 7);
-  put(1, 1); put(1, 1); put(1, 1); put(0, 1); put(0xf, 4);
-  put(1, 1); put(0x3f, 6); put(10 * 90000, 33);
-  put(1, 1); put(0x3f, 6); put(seconds * 90000, 33);
-  put(1, 16); put(0, 8); put(0, 8);
-  put(0, 16);
-  const bytes = [];
-  for (let i = 0; i < bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8).join(''), 2));
-  const crc = crc32(Uint8Array.from(bytes));
-  return Buffer.from([...bytes, crc >>> 24, (crc >>> 16) & 255, (crc >>> 8) & 255, crc & 255]);
 }
 
 const cueStream = (binary, { timescale = ' timescale="90000"', time = 0, seconds = 4 } = {}) => `    <EventStream schemeIdUri="urn:scte:scte35:2014:xml+bin"${timescale}>

@@ -8,6 +8,13 @@ export const CATALOG = {
       "https://github.com/shaka-project/shaka-player/issues/3083"
     ]
   },
+  "DP-0039": {
+    "title": "Mid-period SCTE-35 linear event causes ad personalization to start at Period@start",
+    "evidence": "primary",
+    "sources": [
+      "https://docs.aws.amazon.com/mediatailor/latest/ug/dash-scte-period-boundaries.html"
+    ]
+  },
   "DP-0044": {
     "title": "Multi-period on-demand output mixes SegmentBase and SegmentList addressing",
     "evidence": "confirmed",
@@ -167,6 +174,13 @@ export const CATALOG = {
       "https://github.com/Dash-Industry-Forum/DASH-IF-IOP/issues/188"
     ]
   },
+  "DP-0167": {
+    "title": "Ambiguous placement of SCTE-35 cue at aligned Period boundary",
+    "evidence": "confirmed",
+    "sources": [
+      "https://github.com/Dash-Industry-Forum/AdInsertion/issues/85"
+    ]
+  },
   "DP-0173": {
     "title": "DASH EventStream timing read in timescale ticks instead of seconds in ad tracker",
     "evidence": "confirmed",
@@ -217,6 +231,20 @@ export const CATALOG = {
       "https://developers.broadpeak.io/docs/dai-scte35"
     ]
   },
+  "DP-0215": {
+    "title": "SCTE-35 pts_adjustment ignored when mapping splice times to DASH EventStream",
+    "evidence": "confirmed",
+    "sources": [
+      "https://github.com/WowzaMediaSystems/wse-plugin-scte-ads/pull/16"
+    ]
+  },
+  "DP-0222": {
+    "title": "Event schemeIdUri typo from IOP v4.3 needs correction in IOP v5 ad insertion and events parts",
+    "evidence": "confirmed",
+    "sources": [
+      "https://github.com/Dash-Industry-Forum/IOPv5/issues/89"
+    ]
+  },
   "DP-0228": {
     "title": "Codec, profile and signal changes between ad and main content not handled by all platforms",
     "evidence": "primary",
@@ -263,6 +291,13 @@ export const CATALOG = {
     "evidence": "confirmed",
     "sources": [
       "https://github.com/Dash-Industry-Forum/DASH-IF-IOP/issues/78"
+    ]
+  },
+  "DP-0254": {
+    "title": "Audio offset accumulates at ad Period boundaries from priming and PTO errors",
+    "evidence": "primary",
+    "sources": [
+      "https://cdn.prod.website-files.com/64e8910adc5a63966a68acea/6a26c7efe54dcc2151f71ffc_6a26c7ee0bc300fe2695b85c_hls-dash-lip-sync-checklist.pdf"
     ]
   },
   "DP-0266": {

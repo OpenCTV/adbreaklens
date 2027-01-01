@@ -3,19 +3,37 @@
 
 import { parseMpd, updateUrl, isAbsolute, InputError } from './mpd.js';
 import { checkManifest, compareManifests, coverage, MAX_SPANS } from './check.js';
+import { isJson, isPlaylist } from './hls.js';
+import { checkAssets, checkHls } from './hls-run.js';
 import { Loader, loadIndexes, checkSegments, canOpenSegments } from './segments.js';
 import { RULES, LEVELS } from './rules.js';
 import { CATALOG } from './catalog.js';
 import { oneLine, redactUrl, short } from './text.js';
 
-export { parseMpd, updateUrl, InputError, RULES, LEVELS, CATALOG };
+export { parseMpd, updateUrl, InputError, RULES, LEVELS, CATALOG, isPlaylist };
 
 const DEFAULT_BUDGET = 200;
 const MAX_MESSAGE = 1000;
 
+function makeFinding(rule, level, where, message, fix) {
+  if (!RULES[rule]) throw new Error(`Unknown rule ${rule}`);
+  // Both quote the manifest, which may contain anything.
+  return { rule, level, ...where, message: short(oneLine(message), MAX_MESSAGE), fix: short(oneLine(fix), MAX_MESSAGE) };
+}
+
+const countLevels = (findings) => Object.fromEntries(LEVELS.map((l) => [l, findings.filter((f) => f.level === l).length]));
+const verdictOf = (counts) => (counts.broken ? 'broken' : counts.risky ? 'risky' : 'clean');
+
+/** Worst first, in the order in which they were found. */
+function finishHls({ findings, ...rest }, url) {
+  findings.sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  const counts = countLevels(findings);
+  return { url: redactUrl(url), verdict: verdictOf(counts), counts, findings, periods: [], ...rest };
+}
+
 /**
  * @param {object} input
- * @param {string} input.text      The manifest.
+ * @param {string} input.text      The DASH manifest, HLS playlist or HLS asset list.
  * @param {string} [input.url]     Where it came from, to resolve segment URLs.
  * @param {string} [input.older]   An earlier version of the same live manifest.
  * @param {Function} [input.load]  (url, range) => { status, bytes }. Leave out to check only the manifest.
@@ -23,13 +41,11 @@ const MAX_MESSAGE = 1000;
  * @param {number} [input.budget]  Most files to open.
  */
 export async function check({ text, url, older, load, now = Date.now() / 1000, budget = DEFAULT_BUDGET }) {
+  if (isPlaylist(text)) return finishHls(await checkHls({ text, url, older: older || undefined, load, add: makeFinding }), url);
+  if (isJson(text)) return finishHls(checkAssets({ text, add: makeFinding }), url);
   const mpd = parseMpd(text, url);
   const findings = [];
-  const add = (rule, level, where, message, fix) => {
-    if (!RULES[rule]) throw new Error(`Unknown rule ${rule}`);
-    // Both quote the manifest, which may contain anything.
-    findings.push({ rule, level, ...where, message: short(oneLine(message), MAX_MESSAGE), fix: short(oneLine(fix), MAX_MESSAGE) });
-  };
+  const add = (...finding) => findings.push(makeFinding(...finding));
   const loader = new Loader(load, budget);
   const open = Boolean(load) && canOpenSegments(mpd);
 
@@ -93,11 +109,12 @@ function mergeTracks(findings) {
 
 function buildReport(mpd, raw, { loader, open, load, older, unrelated, manifestOnly }) {
   const findings = dropExplained(mergeTracks(raw)).sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || (a.period ?? 0) - (b.period ?? 0));
-  const counts = Object.fromEntries(LEVELS.map((l) => [l, findings.filter((f) => f.level === l).length]));
+  const counts = countLevels(findings);
   return {
+    format: 'dash',
     url: redactUrl(mpd.url),
     live: mpd.dynamic,
-    verdict: counts.broken ? 'broken' : counts.risky ? 'risky' : 'clean',
+    verdict: verdictOf(counts),
     counts,
     findings,
     periods: mpd.periods.map(summarize),

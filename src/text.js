@@ -33,7 +33,9 @@ const OPAQUE = [
 
 function redactSegment(segment) {
   const [name, ...params] = segment.split(';');
-  const value = /^([\w.-]+)(=|%3d)./i.exec(name);
+  // The path inside a token (acl=/*~hmac=...) splits it, so any text may come before the "=".
+  // With a "(" it is the name of a segment instead: Fragments(video=0).
+  const value = /^([^=(]+?)(=|%3d)./i.exec(name);
   const kept = value ? `${value[1]}=...` : OPAQUE.some((r) => r.test(name)) ? `${name.slice(0, 6)}...` : name;
   return params.length ? `${kept};...` : kept;
 }
@@ -47,6 +49,15 @@ export function redactUrl(url) {
   const end = mark ? rest.indexOf(mark) : -1;
   const path = (end < 0 ? rest : rest.slice(0, end)).split('/').map((s, i) => (scheme && i === 0 ? s : redactSegment(s))).join('/');
   return `${scheme ? scheme.replace(/\/\/.*@$/, '//') : ''}${path}${end < 0 ? '' : `${mark}...`}`;
+}
+
+/** Any text from a manifest, short, and without the login and query of an address in it. */
+export function shown(text, max) {
+  let at = text.indexOf('://');
+  if (at < 0) return short(text, max);
+  while (at > 0 && /[a-z0-9+.-]/i.test(text[at - 1])) at--;
+  // The address may hold a second one, with a login of its own.
+  return short(text.slice(0, at) + redactUrl(text.slice(at)).replace(/\/\/[^/?#]*@/g, '//'), max);
 }
 
 const escapeText = (s) => s

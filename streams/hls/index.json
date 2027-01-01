@@ -1,0 +1,64 @@
+[
+  {
+    "name": "no-asset",
+    "rule": "interstitial-without-asset",
+    "what": "The interstitial does not say which ad to play."
+  },
+  {
+    "name": "relative-asset-uri",
+    "rule": "interstitial-asset-uri",
+    "what": "The address of the ad is relative. It has to be absolute."
+  },
+  {
+    "name": "asset-list-key",
+    "rule": "asset-list-form",
+    "what": "The asset list says \"assets\". The key has to be \"ASSETS\". Check the .json file, not the playlist.",
+    "check": "json"
+  },
+  {
+    "name": "quoted-resume-offset",
+    "rule": "interstitial-number-format",
+    "what": "X-RESUME-OFFSET is written in quotes, so it is not a number."
+  },
+  {
+    "name": "lowercase-restrict",
+    "rule": "interstitial-unknown-value",
+    "what": "X-RESTRICT is in lowercase, so the ad can be skipped."
+  },
+  {
+    "name": "reused-break-id",
+    "rule": "daterange-conflict",
+    "what": "Two breaks have the same id."
+  },
+  {
+    "name": "no-clock",
+    "rule": "daterange-without-clock",
+    "what": "The playlist has no EXT-X-PROGRAM-DATE-TIME, so the date of the break has no place in it."
+  },
+  {
+    "name": "break-in-one-variant",
+    "rule": "variant-missing-daterange",
+    "what": "The second break is missing in one of the two variants."
+  },
+  {
+    "name": "damaged-cue",
+    "rule": "scte35-unreadable",
+    "what": "One bit of the SCTE-35 cue in SCTE35-OUT was changed."
+  },
+  {
+    "name": "break-length",
+    "rule": "daterange-break-length",
+    "what": "DURATION says 30 seconds, but the dates in the playlist put 4 seconds between the start and the end of the break."
+  },
+  {
+    "name": "cue-never-closed",
+    "rule": "cue-out-not-closed",
+    "what": "EXT-X-CUE-IN is missing, so the break never ends."
+  },
+  {
+    "name": "changed-in-update",
+    "rule": "update-changed-daterange",
+    "what": "A live update changes the length of a break that was already announced. Two playlists to compare, not to play.",
+    "compareWith": "older.m3u8"
+  }
+]

@@ -13,10 +13,10 @@
 <header class="band">
   <p class="brand"><a href="https://openctv.org">OpenCTV</a></p>
   <h1>Ad Break Lens</h1>
-  <p class="lead">Paste a DASH manifest<span class="by-address"> or its URL</span>. See what will break where ads and content meet, and how to fix it.</p>
+  <p class="lead">Paste a DASH or HLS manifest<span class="by-address"> or its URL</span>. See what will break where ads and content meet, and how to fix it.</p>
   <form id="form">
-    <label for="input">Manifest text<span class="by-address"> or URL</span>. You can also drop an .mpd file here.</label>
-    <textarea id="input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://example.com/stream.mpd, or <MPD ...>"></textarea>
+    <label for="input">Manifest text<span class="by-address"> or URL</span>. You can also drop an .mpd or .m3u8 file here.</label>
+    <textarea id="input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://example.com/stream.mpd, <MPD ...> or #EXTM3U"></textarea>
     <details id="compare">
       <summary>Live stream? Compare with an earlier version</summary>
       <label for="older">The same manifest, saved a few seconds or minutes earlier</label>
@@ -25,7 +25,7 @@
     <div class="row">
       <button type="submit" id="go">Check</button>
       <label class="file" for="file">Open a file</label>
-      <input type="file" id="file" accept=".mpd,.xml,application/dash+xml">
+      <input type="file" id="file" accept=".mpd,.xml,.m3u8,.m3u,.json,application/dash+xml,application/vnd.apple.mpegurl,application/json">
       <label class="pick" for="example">or try an example</label>
       <select id="example"></select>
     </div>
@@ -45,7 +45,7 @@
       <h2>What the levels mean</h2>
       <dl>
         <dt><span class="tag broken">Broken</span></dt><dd>The stream contradicts itself. Some players will stall, skip or fail.</dd>
-        <dt><span class="tag risky">Risky</span></dt><dd>Known to fail on some players or ad services, even where DASH allows it.</dd>
+        <dt><span class="tag risky">Risky</span></dt><dd>Known to fail on some players or ad services, even where the specification allows it.</dd>
         <dt><span class="tag note">Note</span></dt><dd>Common and often fine. Useful to know when you debug.</dd>
       </dl>
     </div>
